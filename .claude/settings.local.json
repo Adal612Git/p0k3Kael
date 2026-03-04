@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd /C/Users/Rick/Documents/LotosTechnologies/pokemon-mega-kael && npm run build 2>&1)",
+      "Bash(cd /C/Users/Rick/Documents/LotosTechnologies/pokemon-mega-kael && npm run test:content && npm run test:quests && npm run test:progression && npm run test:battle 2>&1)",
+      "Bash(cd /C/Users/Rick/Documents/LotosTechnologies/pokemon-mega-kael && npm run test:evolution && npm run test:encounters && npm run test:save 2>&1)",
+      "Bash(cd /C/Users/Rick/Documents/LotosTechnologies/pokemon-mega-kael && npm run test:quests && npm run test:content 2>&1)"
+    ]
+  }
+}

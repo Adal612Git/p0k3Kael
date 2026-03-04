@@ -1,0 +1,11 @@
+﻿<?xml version="1.0"?>
+<font>
+  <info face="Placeholder" size="16" bold="0" italic="0" charset="" unicode="1" stretchH="100" smooth="1" aa="1" padding="0,0,0,0" spacing="1,1" />
+  <common lineHeight="16" base="12" scaleW="16" scaleH="16" pages="1" packed="0" />
+  <pages>
+    <page id="0" file="pokemon_classic_0.png" />
+  </pages>
+  <chars count="1">
+    <char id="32" x="0" y="0" width="0" height="0" xoffset="0" yoffset="0" xadvance="8" page="0" chnl="0" />
+  </chars>
+</font>

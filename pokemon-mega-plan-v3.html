@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon MEGA — La Historia de Kael</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap');
+
+  :root {
+    --red: #c0392b;
+    --crimson: #8b0000;
+    --gold: #d4a017;
+    --gold-light: #f0c040;
+    --dark: #0a0a0f;
+    --darker: #050508;
+    --card: #0f0f1a;
+    --card2: #13131f;
+    --blue: #4a9eff;
+    --blue-dark: #1a3a6e;
+    --purple: #6a0dad;
+    --purple-light: #9b59b6;
+    --green: #27ae60;
+    --teal: #1abc9c;
+    --text: #d4c5b0;
+    --text-bright: #f0e8d8;
+    --muted: #6b6070;
+    --border: #1a1a2e;
+    --border-gold: #3a2a10;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--darker);
+    color: var(--text);
+    font-family: 'Crimson Text', Georgia, serif;
+    line-height: 1.8;
+    font-size: 17px;
+  }
+
+  /* ══════════ SCROLL EFFECT ══════════ */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--darker); }
+  ::-webkit-scrollbar-thumb { background: var(--crimson); border-radius: 3px; }
+
+  /* ══════════ CINEMATIC HEADER ══════════ */
+  .cinematic-header {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 30%, #1a0a0a 0%, #050508 70%);
+    border-bottom: 1px solid var(--border-gold);
+  }
+
+  .stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(1px 1px at 20% 15%, rgba(255,255,200,0.6) 0%, transparent 100%),
+      radial-gradient(1px 1px at 70% 25%, rgba(255,255,200,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 40% 60%, rgba(255,255,200,0.5) 0%, transparent 100%),
+      radial-gradient(1px 1px at 85% 45%, rgba(255,255,200,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 10% 80%, rgba(255,255,200,0.5) 0%, transparent 100%),
+      radial-gradient(2px 2px at 55% 10%, rgba(200,180,255,0.4) 0%, transparent 100%),
+      radial-gradient(1px 1px at 90% 70%, rgba(255,255,200,0.3) 0%, transparent 100%),
+      radial-gradient(1px 1px at 30% 90%, rgba(255,255,200,0.4) 0%, transparent 100%);
+  }
+
+  .ember {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 300px;
+    background: linear-gradient(to top, rgba(139,0,0,0.15), transparent);
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 2;
+    padding: 40px;
+  }
+
+  .overture {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 8px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 32px;
+    opacity: 0.8;
+  }
+
+  .main-title {
+    font-family: 'Cinzel', serif;
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: 6px;
+    line-height: 1;
+    color: var(--text-bright);
+    text-shadow: 0 0 60px rgba(192,57,43,0.4), 0 0 120px rgba(192,57,43,0.2);
+    margin-bottom: 16px;
+  }
+
+  .main-title span {
+    color: var(--red);
+    text-shadow: 0 0 40px rgba(192,57,43,0.8);
+  }
+
+  .subtitle-hero {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 40px;
+    opacity: 0.9;
+  }
+
+  .hero-quote {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--muted);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.9;
+    border-left: 2px solid var(--crimson);
+    padding-left: 24px;
+    text-align: left;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse { 0%,100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+
+  /* ══════════ LAYOUT ══════════ */
+  .container { max-width: 1000px; margin: 0 auto; padding: 80px 24px; }
+
+  /* ══════════ CHAPTER HEADERS ══════════ */
+  .chapter {
+    text-align: center;
+    margin: 80px 0 48px;
+    position: relative;
+  }
+
+  .chapter::before, .chapter::after {
+    content: '◆';
+    color: var(--gold);
+    opacity: 0.4;
+    font-size: 0.8rem;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .chapter::before { left: 0; }
+  .chapter::after { right: 0; }
+
+  .chapter-num {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 6px;
+    color: var(--gold);
+    text-transform: uppercase;
+    opacity: 0.7;
+    margin-bottom: 8px;
+  }
+
+  .chapter-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-bright);
+    letter-spacing: 2px;
+  }
+
+  .chapter-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 16px auto 0;
+  }
+
+  /* ══════════ SECTION TITLES ══════════ */
+  .section-title {
+    font-family: 'Cinzel', serif;
+    font-size: 0.75rem;
+    letter-spacing: 5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    opacity: 0.9;
+  }
+
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, var(--border-gold), transparent);
+  }
+
+  /* ══════════ NARRATIVE BLOCKS ══════════ */
+  .narrative {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.1rem;
+    line-height: 2;
+    color: var(--text);
+    margin-bottom: 28px;
+  }
+
+  .narrative strong {
+    color: var(--text-bright);
+    font-weight: 600;
+  }
+
+  .narrative em {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  /* ══════════ DIALOGUE BOXES ══════════ */
+  .dialogue-scene {
+    margin: 40px 0;
+    border-left: 2px solid var(--crimson);
+    padding: 0 0 0 32px;
+    position: relative;
+  }
+
+  .dialogue-scene::before {
+    content: '';
+    position: absolute;
+    left: -4px;
+    top: 0;
+    bottom: 0;
+    width: 6px;
+    background: linear-gradient(to bottom, var(--crimson), transparent);
+    border-radius: 3px;
+  }
+
+  .scene-location {
+    font-family: 'Cinzel', serif;
+    font-size: 0.62rem;
+    letter-spacing: 4px;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  .dialogue-line {
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    border-radius: 4px;
+    position: relative;
+  }
+
+  .dialogue-line.protagonist {
+    background: linear-gradient(135deg, rgba(192,57,43,0.08), rgba(192,57,43,0.03));
+    border: 1px solid rgba(192,57,43,0.2);
+    border-left: 3px solid var(--red);
+  }
+
+  .dialogue-line.villain {
+    background: linear-gradient(135deg, rgba(106,13,173,0.08), rgba(106,13,173,0.03));
+    border: 1px solid rgba(106,13,173,0.2);
+    border-left: 3px solid var(--purple-light);
+  }
+
+  .dialogue-line.ally {
+    background: linear-gradient(135deg, rgba(39,174,96,0.06), rgba(39,174,96,0.02));
+    border: 1px solid rgba(39,174,96,0.15);
+    border-left: 3px solid var(--teal);
+  }
+
+  .dialogue-line.narrator {
+    background: transparent;
+    border: none;
+    border-left: 2px solid rgba(212,160,23,0.3);
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .speaker {
+    font-family: 'Cinzel', serif;
+    font-size: 0.65rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    font-weight: 700;
+  }
+
+  .protagonist .speaker { color: var(--red); }
+  .villain .speaker { color: var(--purple-light); }
+  .ally .speaker { color: var(--teal); }
+
+  .dialogue-text {
+    font-family: 'Crimson Text', serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+  }
+
+  /* ══════════ CARDS ══════════ */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 28px;
+    margin-bottom: 20px;
+    position: relative;
+  }
+
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(212,160,23,0.2), transparent);
+  }
+
+  .card.crimson { border-color: rgba(192,57,43,0.3); background: rgba(139,0,0,0.05); }
+  .card.gold { border-color: rgba(212,160,23,0.25); background: rgba(212,160,23,0.03); }
+  .card.purple { border-color: rgba(106,13,173,0.35); background: rgba(106,13,173,0.04); }
+  .card.teal { border-color: rgba(26,188,156,0.25); background: rgba(26,188,156,0.03); }
+  .card.dark { border-color: rgba(30,30,50,0.8); background: rgba(5,5,10,0.6); }
+
+  .card h3 {
+    font-family: 'Cinzel', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 14px;
+    text-transform: uppercase;
+  }
+
+  .card.crimson h3 { color: #e74c3c; }
+  .card.gold h3 { color: var(--gold-light); }
+  .card.purple h3 { color: var(--purple-light); }
+  .card.teal h3 { color: var(--teal); }
+
+  /* ══════════ GRID ══════════ */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  @media (max-width: 700px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } .main-title { font-size: 2.8rem; } }
+
+  /* ══════════ TAGS ══════════ */
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 2px; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; font-weight: 700; margin: 2px; letter-spacing: 1px; text-transform: uppercase; }
+  .tag.red { background: rgba(192,57,43,0.15); color: #e74c3c; border: 1px solid rgba(192,57,43,0.25); }
+  .tag.gold { background: rgba(212,160,23,0.12); color: var(--gold-light); border: 1px solid rgba(212,160,23,0.25); }
+  .tag.blue { background: rgba(74,158,255,0.12); color: var(--blue); border: 1px solid rgba(74,158,255,0.25); }
+  .tag.purple { background: rgba(155,89,182,0.15); color: var(--purple-light); border: 1px solid rgba(155,89,182,0.25); }
+  .tag.teal { background: rgba(26,188,156,0.12); color: var(--teal); border: 1px solid rgba(26,188,156,0.25); }
+  .tag.gray { background: rgba(107,96,112,0.15); color: var(--muted); border: 1px solid rgba(107,96,112,0.2); }
+
+  /* ══════════ LISTS ══════════ */
+  ul.lore { list-style: none; padding: 0; }
+  ul.lore li { padding: 6px 0 6px 28px; position: relative; font-family: 'Crimson Text', serif; font-size: 1rem; }
+  ul.lore li::before { content: '◆'; position: absolute; left: 0; color: var(--gold); font-size: 0.5rem; top: 12px; opacity: 0.6; }
+
+  ul.check { list-style: none; padding: 0; }
+  ul.check li { padding: 5px 0 5px 24px; position: relative; font-size: 0.95rem; }
+  ul.check li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+
+  /* ══════════ STAT BARS ══════════ */
+  .stat-row { margin: 10px 0; }
+  .stat-label { font-family: 'Cinzel', serif; font-size: 0.65rem; letter-spacing: 2px; color: var(--muted); margin-bottom: 5px; display: flex; justify-content: space-between; text-transform: uppercase; }
+  .stat-bar { height: 4px; background: #0a0a15; border-radius: 2px; overflow: hidden; }
+  .stat-fill { height: 100%; border-radius: 2px; }
+
+  /* ══════════ TIMELINE ══════════ */
+  .timeline { position: relative; padding-left: 40px; }
+  .timeline::before { content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px; background: linear-gradient(to bottom, var(--crimson), var(--purple), var(--teal)); }
+  .tl-item { position: relative; margin-bottom: 40px; }
+  .tl-item::before { content: ''; position: absolute; left: -30px; top: 6px; width: 12px; height: 12px; border-radius: 50%; border: 1px solid var(--gold); background: var(--darker); box-shadow: 0 0 8px rgba(212,160,23,0.3); }
+  .tl-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 10px; flex-wrap: wrap; }
+  .tl-title { font-family: 'Cinzel', serif; font-size: 0.9rem; font-weight: 700; color: var(--text-bright); letter-spacing: 1px; }
+  .tl-time { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--gold); opacity: 0.7; }
+  .tl-hours { font-family: 'JetBrains Mono', monospace; font-size: 0.68rem; color: var(--blue); background: rgba(74,158,255,0.08); padding: 1px 8px; border-radius: 2px; border: 1px solid rgba(74,158,255,0.15); }
+
+  /* ══════════ VILLAIN PROFILES ══════════ */
+  .villain-card {
+    border-radius: 4px;
+    padding: 22px;
+    margin-bottom: 14px;
+    border-left: 3px solid;
+    background: rgba(5,5,10,0.7);
+    position: relative;
+    overflow: hidden;
+  }
+  .villain-card::after {
+    content: '';
+    position: absolute;
+    top: 0; right: 0;
+    width: 60px; height: 60px;
+    border-radius: 50%;
+    opacity: 0.05;
+    filter: blur(20px);
+  }
+  .villain-card h4 { font-family: 'Cinzel', serif; font-size: 0.8rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 6px; }
+  .villain-card p { font-family: 'Crimson Text', serif; font-size: 0.95rem; color: var(--muted); line-height: 1.6; }
+  .villain-card .role { font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; letter-spacing: 2px; opacity: 0.5; margin-bottom: 8px; text-transform: uppercase; }
+
+  /* ══════════ HIGHLIGHT BOX ══════════ */
+  .highlight-box {
+    border-radius: 4px;
+    padding: 28px;
+    margin: 28px 0;
+    position: relative;
+  }
+  .highlight-box.epic {
+    background: linear-gradient(135deg, rgba(139,0,0,0.1), rgba(0,0,0,0));
+    border: 1px solid rgba(192,57,43,0.25);
+    border-top: 2px solid var(--crimson);
+  }
+  .highlight-box.info {
+    background: linear-gradient(135deg, rgba(26,58,110,0.15), rgba(0,0,0,0));
+    border: 1px solid rgba(74,158,255,0.2);
+  }
+  .highlight-box .hl-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.6rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    opacity: 0.7;
+  }
+  .highlight-box.epic .hl-label { color: var(--red); }
+  .highlight-box.info .hl-label { color: var(--blue); }
+
+  /* ══════════ CODE ══════════ */
+  .code-block {
+    background: #030308;
+    border: 1px solid #151525;
+    border-radius: 4px;
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #8ab4d4;
+    overflow-x: auto;
+    margin: 16px 0;
+    line-height: 1.7;
+  }
+  .code-block .comment { color: #2a3a4a; }
+  .code-block .key { color: var(--purple-light); }
+  .code-block .val { color: var(--teal); }
+  .code-block .str { color: #c8a060; }
+  .code-block .num { color: #e06c75; }
+
+  /* ══════════ DIVIDER ══════════ */
+  .divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--border-gold), transparent);
+    margin: 60px 0;
+    position: relative;
+  }
+  .divider::after {
+    content: '✦';
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--gold);
+    font-size: 0.7rem;
+    opacity: 0.4;
+    background: var(--darker);
+    padding: 0 12px;
+  }
+
+  /* ══════════ BIG STATS ══════════ */
+  .big-num { font-family: 'Cinzel', serif; font-size: 2.2rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+  .big-label { font-family: 'Cinzel', serif; font-size: 0.6rem; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+
+  /* ══════════ FOOTER ══════════ */
+  footer {
+    text-align: center;
+    padding: 60px 40px;
+    border-top: 1px solid var(--border-gold);
+    background: radial-gradient(ellipse at 50% 100%, rgba(139,0,0,0.06), transparent);
+  }
+  .footer-title { font-family: 'Cinzel', serif; font-size: 1rem; color: var(--gold); letter-spacing: 4px; margin-bottom: 12px; }
+  .footer-sub { font-family: 'Crimson Text', serif; font-style: italic; color: var(--muted); font-size: 0.95rem; }
+
+  /* ══════════ SHINY ══════════ */
+  .shiny { background: linear-gradient(90deg, #ffd700, #ff8c00, #ffd700); background-size: 200%; animation: shimmer 3s infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 700; }
+  @keyframes shimmer { 0% { background-position: 0% } 100% { background-position: 200% } }
+
+  .sep { margin: 32px 0; }
+  p { margin-bottom: 14px; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ══════════ SPECIAL CALLOUT ══════════ */
+  .callout {
+    font-family: 'Crimson Text', serif;
+    font-style: italic;
+    font-size: 1.3rem;
+    text-align: center;
+    color: var(--text-bright);
+    padding: 32px;
+    margin: 40px 0;
+    position: relative;
+  }
+  .callout::before, .callout::after {
+    content: '"';
+    font-family: 'Cinzel', serif;
+    font-size: 3rem;
+    color: var(--crimson);
+    opacity: 0.3;
+    position: absolute;
+    line-height: 1;
+  }
+  .callout::before { top: 10px; left: 10px; }
+  .callout::after { content: '"'; bottom: -10px; right: 10px; }
+
+  /* ══════════ HOUR TABLE ══════════ */
+  .hour-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0; }
+  .hour-card { background: var(--card2); border-radius: 4px; padding: 20px; text-align: center; border: 1px solid var(--border); border-top: 2px solid; }
+  .hour-card.h1 { border-top-color: var(--teal); }
+  .hour-card.h2 { border-top-color: var(--blue); }
+  .hour-card.h3 { border-top-color: var(--gold); }
+  .hour-card.h4 { border-top-color: var(--red); }
+
+  @media (max-width: 600px) { .hour-grid { grid-template-columns: 1fr 1fr; } }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+  th { background: rgba(212,160,23,0.07); color: var(--gold); font-family: 'Cinzel', serif; font-size: 0.62rem; text-transform: uppercase; letter-spacing: 2px; padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border-gold); }
+  td { padding: 12px 16px; border-bottom: 1px solid rgba(26,26,46,0.6); vertical-align: top; font-family: 'Crimson Text', serif; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.015); }
+
+  /* OLLAMA MODEL CARDS */
+  .model-card { background: var(--card2); border-radius: 4px; padding: 18px; border-left: 2px solid; margin-bottom: 10px; }
+  .model-card h4 { font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 2px; margin-bottom: 6px; text-transform: uppercase; }
+  .model-card p { font-size: 0.92rem; color: var(--muted); line-height: 1.6; font-family: 'Crimson Text', serif; }
+  .model-card .specs { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+  .risk { display: inline-flex; align-items: center; gap: 4px; font-family: 'JetBrains Mono', monospace; font-size: 0.62rem; font-weight: 700; padding: 2px 8px; border-radius: 2px; letter-spacing: 1px; }
+  .risk.safe { background: rgba(26,188,156,0.1); color: var(--teal); border: 1px solid rgba(26,188,156,0.2); }
+  .risk.medium { background: rgba(212,160,23,0.1); color: var(--gold); border: 1px solid rgba(212,160,23,0.2); }
+  .risk.danger { background: rgba(192,57,43,0.1); color: var(--red); border: 1px solid rgba(192,57,43,0.2); }
+
+  .workflow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .wf-step { background: var(--card2); border: 1px solid var(--border); border-radius: 3px; padding: 6px 14px; font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; }
+  .wf-arrow { color: var(--muted); }
+
+  .tool-card { background: var(--card2); border-radius: 4px; padding: 18px; margin-bottom: 10px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; border: 1px solid var(--border); }
+  .tool-icon { font-size: 1.8rem; line-height: 1; }
+  .tool-info h4 { font-family: 'Cinzel', serif; font-size: 0.75rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-bright); margin-bottom: 6px; }
+  .tool-info p { font-size: 0.92rem; color: var(--muted); line-height: 1.6; font-family: 'Crimson Text', serif; }
+  .tool-info .tags { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════ CINEMATIC HEADER ════════════════════════════ -->
+<div class="cinematic-header">
+  <div class="stars"></div>
+  <div class="ember"></div>
+  <div class="header-content">
+    <div class="overture">Un fangame épico • Proyecto personal</div>
+    <h1 class="main-title">Pokémon <span>MEGA</span></h1>
+    <div class="subtitle-hero">La Leyenda de Kael Voss</div>
+    <blockquote class="hero-quote">
+      Había una vez un niño que creía que el mundo era justo.<br>
+      Los legendarios lo destruyeron.<br>
+      Los criminales lo traicionaron.<br>
+      Y aun así… siguió de pie.<br>
+      <span style="color:var(--red);font-style:normal;font-size:0.9rem;display:block;margin-top:12px;">Eso es lo que lo hace peligroso.</span>
+    </blockquote>
+  </div>
+  <div class="scroll-hint">↓ &nbsp; Continúa &nbsp; ↓</div>
+</div>
+
+<!-- ════════════════════════════ CONTENIDO ════════════════════════════ -->
+<div class="container">
+
+  <!-- ══════ CAPÍTULO 0: EL PROTAGONISTA ══════ -->
+  <div class="chapter">
+    <div class="chapter-num">Capítulo I</div>
+    <div class="chapter-title">El Chico que Habló con el Fuego</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="narrative">
+    <strong>Kael Voss.</strong> Diecisiete años. Pallet Town, Kanto. Hijo del ex-investigador del Profesor Oak, Damien Voss, quien desapareció hace cinco años en Sinnoh sin dejar rastro. Su madre lleva esos cinco años diciéndole que su padre <em>"simplemente se fue"</em>. Kael lleva cinco años sin creerle.
+  </div>
+
+  <div class="grid-2">
+    <div class="card crimson">
+      <h3>⚔️ Kael Voss — Perfil</h3>
+      <div class="stat-row">
+        <div class="stat-label"><span>Determinación</span><span style="color:var(--red)">98/100</span></div>
+        <div class="stat-bar"><div class="stat-fill" style="width:98%;background:var(--red)"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label"><span>Confianza en otros</span><span style="color:var(--teal)">71/100 → 12/100</span></div>
+        <div class="stat-bar"><div class="stat-fill" style="width:12%;background:var(--teal)"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label"><span>Inteligencia táctica</span><span style="color:var(--blue)">88/100</span></div>
+        <div class="stat-bar"><div class="stat-fill" style="width:88%;background:var(--blue)"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label"><span>Control emocional</span><span style="color:var(--gold)">34/100</span></div>
+        <div class="stat-bar"><div class="stat-fill" style="width:34%;background:var(--gold)"></div></div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-label"><span>Oscuridad interior</span><span style="color:var(--purple-light)">↑ creciente</span></div>
+        <div class="stat-bar"><div class="stat-fill" style="width:65%;background:var(--purple-light)"></div></div>
+      </div>
+      <div style="margin-top:16px;">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:0.65rem;color:var(--muted);letter-spacing:2px;margin-bottom:6px;">STARTER POKÉMON</div>
+        <p style="font-size:0.92rem;">Recibe a <strong style="color:var(--gold-light)">Charmander</strong> — pero no porque lo eligió. Lo encontró herido fuera del laboratorio del Prof. Oak la noche antes de partir. Lo curó él solo, sin ayuda. <em>Ese Charmander nunca olvidó eso.</em> Evoluciona antes de tiempo por pura lealtad.</p>
+      </div>
+    </div>
+
+    <div class="card gold">
+      <h3>📖 Arco de Personaje</h3>
+      <ul class="lore">
+        <li><strong>Kanto:</strong> Adolescente idealista. Cree en la justicia, en el Prof. Oak, en que el mundo tiene reglas.</li>
+        <li><strong>Johto:</strong> Encuentra la primera pista de su padre. También descubre que la Liga Pokémon <em>sabía</em> que desapareció y lo encubrió.</li>
+        <li><strong>Hoenn:</strong> Pierde a su primer aliado en batalla. No muere, pero queda incapacitado por el ataque de Team Magma. Kael aprende que las consecuencias son reales.</li>
+        <li><strong>Sinnoh:</strong> Encuentra a su padre. Descubre que Damien Voss se unió voluntariamente a Team Galactic. La mayor traición de su vida.</li>
+        <li><strong>Unova:</strong> Se vuelve frío. Estratega puro. La gente empieza a temerle.</li>
+        <li><strong>Kalos → Paldea:</strong> El mundo lo necesita. Él ya no sabe si quiere salvarlo.</li>
+        <li><strong>Arco Final:</strong> Elige. No como el héroe que era, sino como el hombre en que se convirtió.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- ══════════ ESCENA DE APERTURA ══════════ -->
+  <div class="chapter">
+    <div class="chapter-num">Escena I — Apertura</div>
+    <div class="chapter-title">La Noche Antes</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="dialogue-scene">
+    <div class="scene-location">◆ Pallet Town — Habitación de Kael — 2:47 AM</div>
+
+    <div class="dialogue-line narrator">
+      La habitación huele a cuero viejo y notas de investigación. En el escritorio, entre libros de biología Pokémon y mapas con rutas marcadas en rojo, hay una única foto: un hombre de traje desgastado sosteniendo una Poké Ball frente a la Torre Spear en Sinnoh. En el reverso, con letra pequeña: <em>"Cuando entiendas por qué me fui, ya serás lo suficientemente fuerte. — Papá"</em>. Kael la ha leído cien veces. Sigue sin entender.
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael</div>
+      <div class="dialogue-text">
+        <em>(mira la foto, la deja boca abajo)</em><br>
+        "Mañana salgo. Con o sin tu bendición. Con o sin respuestas."<br>
+        <em>(pausa)</em><br>
+        "Pero voy a encontrarte, viejo. Y cuando lo haga... más vale que tengas algo mejor que una nota."
+      </div>
+    </div>
+
+    <div class="dialogue-line narrator">
+      Afuera, un Charmander araña suavemente la ventana. Está sentado en el tejado, como cada noche desde hace tres semanas. Kael le abre. El Charmander entra, se acurruca a sus pies, y la llama de su cola ilumina la habitación con una luz tenue y anaranjada. Por primera vez en mucho tiempo, Kael duerme.
+    </div>
+  </div>
+
+  <!-- ══════════ ESCENA SINNOH — GIRO DRAMÁTICO ══════════ -->
+  <div class="chapter">
+    <div class="chapter-num">Escena II — Punto de Quiebre</div>
+    <div class="chapter-title">Lo Que Encontró en Sinnoh</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="dialogue-scene">
+    <div class="scene-location">◆ Cuartel General de Team Galactic — Veilstone City — 4 regiones después</div>
+
+    <div class="dialogue-line narrator">
+      Kael ha derrotado a cuatro de los seis comandantes de Galactic. Sus Pokémon están al límite. Y en la sala más profunda del edificio, detrás de una puerta con el símbolo de Dialga y Palkia, lo encuentra. Sentado frente a una pantalla llena de datos, con el uniforme gris de Team Galactic y el pelo canoso que Kael recuerda de las fotos.
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael — voz rota</div>
+      <div class="dialogue-text">
+        "…Papá."
+      </div>
+    </div>
+
+    <div class="dialogue-line ally">
+      <div class="speaker">Damien Voss — sin voltear</div>
+      <div class="dialogue-text">
+        "Tardaste más de lo que esperaba. Seis meses más que mi estimación.<br>
+        Eso me dice que todavía pierdes tiempo en sentimentalismos."
+      </div>
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael</div>
+      <div class="dialogue-text">
+        "¿Qué… qué estás haciendo aquí? ¿Cinco años? ¿Cinco años y estás—"<br>
+        <em>(ve el uniforme)</em><br>
+        "Dime que te obligaron."
+      </div>
+    </div>
+
+    <div class="dialogue-line ally">
+      <div class="speaker">Damien Voss — finalmente voltea</div>
+      <div class="dialogue-text">
+        "Nadie me obliga a nada, Kael. Eso siempre fue tu problema: necesitas que el mundo te dé una excusa para aceptar lo que no quieres ver.<br><br>
+        El mundo Pokémon está roto. Los legendarios no son dioses, son <em>armas</em>. Y Cyrus lo sabe. Yo lo sé. La Liga lo sabe desde hace veinte años y eligió silencio por conveniencia.<br><br>
+        Vine aquí porque <em>alguien</em> tenía que hacer el trabajo que el resto no tiene el estómago de hacer."
+      </div>
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael — con la voz quebrándose de rabia</div>
+      <div class="dialogue-text">
+        "¿Y mamá? ¿Y yo? ¿Fuimos parte del cálculo, o simplemente no entramos en la ecuación?"
+      </div>
+    </div>
+
+    <div class="dialogue-line ally">
+      <div class="speaker">Damien Voss — primer momento de duda</div>
+      <div class="dialogue-text">
+        <em>(larga pausa)</em><br>
+        "…Entraron. Por eso me fui antes de que pudieras seguirme."<br><br>
+        "Pero aquí estás de todas formas. Siempre fuiste demasiado terco."<br><br>
+        <em>(se levanta, hay algo en sus ojos que no es frialdad completa)</em><br>
+        "Tienes que irte, Kael. Lo que va a pasar aquí no es para ti."
+      </div>
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael — quieto, voz completamente plana</div>
+      <div class="dialogue-text">
+        "No.<br><br>
+        Cinco años esperé que me dieras una razón para entender. Me acabas de dar una razón para no hacerlo.<br><br>
+        Voy a detener a Cyrus. Y si para eso tengo que pasarte a ti por encima…<br><br>
+        <em>(suelta la Poké Ball de Charizard)</em><br><br>
+        …entonces ya no tengo un padre."
+      </div>
+    </div>
+
+    <div class="dialogue-line narrator">
+      Damien Voss no responde. Pero tampoco llama a sus Pokémon para detenerle. Kael sale. Detrás de él, muy despacio, Damien Voss apaga la pantalla. En el reflejo oscuro del monitor ve su propio uniforme. Por primera vez en cinco años, no le sienta bien.
+    </div>
+  </div>
+
+  <!-- ══════════ ESCENA ARCO FINAL ══════════ -->
+  <div class="chapter">
+    <div class="chapter-num">Escena III — Clímax</div>
+    <div class="chapter-title">CIPHER OMEGA — El Final que Eligió</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="dialogue-scene">
+    <div class="scene-location">◆ La Distorsión — Espacio entre regiones — Arco final</div>
+
+    <div class="dialogue-line narrator">
+      Cuatro años después de salir de Pallet Town. Kael tiene veintiún años. Ha derrotado a nueve ligas, ha detenido seis planes criminales, ha perdido a dos aliados de manera permanente, y ha ganado la fama que nunca pidió. Frente a él, los cuatro líderes de CIPHER OMEGA lo esperan en el espacio entre dimensiones: Giovanni, Cyrus, Lysandre, Ghetsis. Detrás de Kael, inesperadamente, está Damien Voss. Con su ropa de antes de Galactic.
+    </div>
+
+    <div class="dialogue-line villain">
+      <div class="speaker">Giovanni — con calma absoluta</div>
+      <div class="dialogue-text">
+        "Kael Voss. Llevamos cuatro años observándote.<br>
+        Más que cualquier campeón. Más que cualquier legendario.<br>
+        Eres exactamente lo que necesitamos para reiniciar este mundo."<br><br>
+        "Únete a nosotros. No como soldado. Como arquitecto."
+      </div>
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael — sin emoción visible, pero sus Pokémon lo conocen</div>
+      <div class="dialogue-text">
+        "Cuatro años. Nueve regiones. Doscientas batallas que no pedí.<br><br>
+        Cada vez que derrotaba a uno de sus hombres, pensé: 'la próxima vez los freno antes'. Cada vez que llegaba tarde, alguien pagaba el precio.<br><br>
+        Ustedes convirtieron este mundo en un campo de guerra usando a los legendarios como peones.<br>
+        Mis amigos pagaron eso.<br>
+        Mi familia pagó eso.<br><br>
+        <em>(por primera vez, algo que no es rabia — es cansancio puro)</em><br><br>
+        "¿Arquitecto? No. Fui el bombero de sus incendios durante cuatro años.<br>
+        Hoy traigo el agua."
+      </div>
+    </div>
+
+    <div class="dialogue-line villain">
+      <div class="speaker">Cyrus — con la frialdad de quien ya no siente</div>
+      <div class="dialogue-text">
+        "¿Y qué queda después de apagar el fuego, Kael?<br>
+        ¿Una vida normal? ¿Un hogar? ¿Pokémon que no sean armas?<br><br>
+        No puedes volver a ser quien eras antes de Sinnoh.<br>
+        Ninguno de nosotros puede.<br>
+        Eso es lo que tenemos en común, tú y yo."
+      </div>
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael — pausa muy larga</div>
+      <div class="dialogue-text">
+        "…Sí. Tienes razón.<br><br>
+        No voy a volver a ser ese chico.<br><br>
+        <em>(Charizard baja la cabeza junto a su hombro. Kael le pone la mano en el cuello.)</em><br><br>
+        Pero él nunca se habría quedado aquí para terminar esto.<br>
+        Yo sí."
+      </div>
+    </div>
+
+    <div class="dialogue-line narrator">
+      Lo que ocurre después dura cuarenta minutos de combate. Cuatro batallas. Cada una más brutal que la anterior. Y cuando termina, cuando el espacio entre dimensiones empieza a colapsar, Kael tiene un Pokémon en pie: Charizard. El mismo que curó solo en el tejado del laboratorio de Oak, hace cuatro años, una noche que parecía normal.
+    </div>
+
+    <div class="dialogue-line ally">
+      <div class="speaker">Damien Voss — desde la entrada, ya en el umbral</div>
+      <div class="dialogue-text">
+        "Kael.<br><br>
+        <em>(larga pausa)</em><br><br>
+        Lo siento."
+      </div>
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael — sin voltear, caminando hacia la salida</div>
+      <div class="dialogue-text">
+        "Lo sé.<br><br>
+        Hablaremos cuando salgamos de aquí."
+      </div>
+    </div>
+  </div>
+
+  <div class="callout">
+    No ganó porque era el más fuerte.<br>Ganó porque fue el único que nunca dejó de moverse hacia adelante,<br>aunque ya no supiera por qué.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ COMPANIONS ══════════ -->
+  <div class="chapter">
+    <div class="chapter-num">Capítulo II</div>
+    <div class="chapter-title">Los que Caminaron con Él</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="villain-card" style="border-color:var(--teal)">
+      <div class="role">Compañera · Kanto → Kalos</div>
+      <h4 style="color:var(--teal)">Mira Solano</h4>
+      <p>Hija de un Gym Leader de Johto. Inteligente, sarcástica, la única que puede hacerle reír después de Sinnoh. No es su interés amoroso. Es su contrapeso moral: cuando Kael va demasiado lejos, Mira es la voz que le recuerda por qué empezó. <strong>Desaparece en el arco de Kalos.</strong> No muere. Elige irse. Eso es peor.</p>
+    </div>
+    <div class="villain-card" style="border-color:var(--blue)">
+      <div class="role">Rival · Todas las regiones</div>
+      <h4 style="color:var(--blue)">Rhys Calloway</h4>
+      <p>Comenzó como rival clásico: arrogante, talentoso, hijo de familia con recursos. Pero a medida que el mundo se complica, Rhys crece en una dirección diferente a Kael: él aprende a soltar el orgullo. Para la mitad del juego ya no son rivales. Son lo más parecido a hermanos que Kael tiene. <strong>Su momento en el arco final te va a romper el corazón.</strong></p>
+    </div>
+    <div class="villain-card" style="border-color:var(--gold)">
+      <div class="role">Aliado Mayor · Hoenn → Final</div>
+      <h4 style="color:var(--gold)">Sera Nightfall</h4>
+      <p>Investigadora independiente que lleva diez años rastreando a CIPHER OMEGA antes de que Kael supiera que existían. Le da información, contexto, y la perspectiva de alguien que lleva demasiado tiempo en esto. Su arco es una advertencia: le muestra a Kael en qué puede convertirse si se obsesiona demasiado.</p>
+    </div>
+    <div class="villain-card" style="border-color:var(--red)">
+      <div class="role">El Fantasma · Johto → Final</div>
+      <h4 style="color:var(--red)">Damien Voss</h4>
+      <p>El padre. No es un villano simple. Es alguien que tomó una decisión terrible por razones que no son completamente equivocadas. El juego no le perdona. Pero tampoco le condena sin matices. Su redención, si la hay, es el arco más difícil de escribir de todo el juego. Y el más importante.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ EQUIPOS CRIMINALES ══════════ -->
+  <div class="chapter">
+    <div class="chapter-num">Capítulo III</div>
+    <div class="chapter-title">Los Que Quieren Quemar el Mundo</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="villain-card" style="border-color:var(--red)">
+        <div class="role">Team Rocket · El Imperio</div>
+        <h4 style="color:#e74c3c;">Giovanni — El Arquitecto Paciente</h4>
+        <p>No actúa en las primeras regiones. Solo observa. Financia. Mueve piezas. Cuando aparece por primera vez en persona, en Johto, Kael entiende que lleva jugando contra él desde el principio sin saberlo. Giovanni no es un jefe final de videojuego. Es el tipo de villano que ya ganó tres veces antes de que el protagonista llegara a la habitación.</p>
+      </div>
+      <div class="villain-card" style="border-color:var(--purple-light)">
+        <div class="role">Team Galactic · Los Nihilistas</div>
+        <h4 style="color:var(--purple-light);">Cyrus — El Espejo Roto</h4>
+        <p>El villano más peligroso porque tiene razón en algunas cosas. El mundo Pokémon tiene fracturas reales. Los legendarios sí son usados como armas por las Ligas. Su solución es monstruosa, pero su diagnóstico no está completamente equivocado. Kael lo sabe. Eso lo hace más difícil de derrotar.</p>
+      </div>
+    </div>
+    <div>
+      <div class="villain-card" style="border-color:var(--gold)">
+        <div class="role">Team Flare · Los Estetas del Fin</div>
+        <h4 style="color:var(--gold-light);">Lysandre — La Belleza del Vacío</h4>
+        <p>El único villano que genuinamente le afecta a Mira. Su arco en Kalos coincide con la partida de ella. No es casual. Lysandre representa la tentación de simplificar: si el mundo es imperfecto, bórralo y empieza de cero. Es la versión extrema de lo que Kael a veces siente después de Sinnoh.</p>
+      </div>
+      <div class="villain-card" style="border-color:var(--teal)">
+        <div class="role">Team Plasma · Los Manipuladores</div>
+        <h4 style="color:var(--teal);">Ghetsis — El Padre Correcto</h4>
+        <p>Su arco paralelo con la relación Kael-Damien no es sutil y no intenta serlo. Ghetsis es lo que Damien pudo haber sido si hubiera elegido diferente. Derrotarle en el arco final no es solo mecánico: es Kael cerrando una puerta que casi se tragó a su familia.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ ESCENA BONUS: MAGMA & AQUA COMO ANTIHÉROES ══════════ -->
+  <div class="chapter">
+    <div class="chapter-num">Escena Especial</div>
+    <div class="chapter-title">Cuando los Villanos Están en el Lado Correcto</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="dialogue-scene">
+    <div class="scene-location">◆ Hoenn — Cielo Pillar — Archie y Maxie, ante Kael</div>
+
+    <div class="dialogue-line narrator">
+      Team Galactic ha desplegado tecnología de distorsión en Hoenn. No para ellos. Para destruir la región como demostración de poder. Kael necesita aliados. No tiene opciones.
+    </div>
+
+    <div class="dialogue-line villain">
+      <div class="speaker">Maxie — con visible incomodidad</div>
+      <div class="dialogue-text">
+        "Quiero que quede constancia: esto no es una alianza. Esto es… circunstancial."
+      </div>
+    </div>
+
+    <div class="dialogue-line ally">
+      <div class="speaker">Archie — con su entusiasmo habitual pero menos cómodo</div>
+      <div class="dialogue-text">
+        "Lo que él dijo. Con otras palabras: si mañana vuelves a Hoenn con una Poké Ball, seguimos siendo enemigos."
+      </div>
+    </div>
+
+    <div class="dialogue-line protagonist">
+      <div class="speaker">Kael — mirando la distorsión en el horizonte</div>
+      <div class="dialogue-text">
+        "Bien. Yo tampoco los invitaría a cenar.<br><br>
+        Pero esta región es suya tanto como mía.<br><br>
+        <em>(les lanza dos Poké Balls restauradas)</em><br><br>
+        Sus Pokémon necesitan esto. Luego hablamos de lo demás."
+      </div>
+    </div>
+
+    <div class="dialogue-line narrator">
+      Es la primera vez que alguien le devuelve algo a Archie sin pedir nada a cambio. Se queda mirando la Poké Ball un segundo más de lo necesario.
+    </div>
+
+    <div class="dialogue-line ally">
+      <div class="speaker">Archie — en voz baja, casi para sí mismo</div>
+      <div class="dialogue-text">
+        "…Odio cuando el chico bueno hace cosas así."
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ PLAN TÉCNICO ══════════ -->
+  <div class="chapter">
+    <div class="chapter-num">Capítulo IV</div>
+    <div class="chapter-title">El Plano del Arquitecto</div>
+    <div class="chapter-line"></div>
+  </div>
+
+  <div class="section-title"><span>⏱️</span> Cuántas Horas Representa</div>
+
+  <div class="hour-grid">
+    <div class="hour-card h1">
+      <div class="big-num" style="color:var(--teal)">~1,400</div>
+      <div class="big-label">Horas totales</div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;font-family:'Crimson Text'">Estimado con IA generando contenido repetitivo</div>
+    </div>
+    <div class="hour-card h2">
+      <div class="big-num" style="color:var(--blue)">~1.5 años</div>
+      <div class="big-label">A 20 hrs/semana</div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;font-family:'Crimson Text'">Hobbyist dedicado, fines de semana full</div>
+    </div>
+    <div class="hour-card h3">
+      <div class="big-num" style="color:var(--gold)">~250 horas</div>
+      <div class="big-label">Solo Kanto (MVP)</div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;font-family:'Crimson Text'">Ya es un juego completo. Lánzalo como v1.0</div>
+    </div>
+    <div class="hour-card h4">
+      <div class="big-num" style="color:var(--red)">500-700 h</div>
+      <div class="big-label">Entretenimiento</div>
+      <div style="font-size:0.82rem;color:var(--muted);margin-top:8px;font-family:'Crimson Text'">Para el jugador. Ilimitado con shiny hunting</div>
+    </div>
+  </div>
+
+  <table style="margin-top:24px;">
+    <thead>
+      <tr><th>Fase</th><th>Contenido</th><th>Horas</th><th>IA ayuda en</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><span class="tag blue">0</span></td><td>Engine base, input, escenas, tilemap</td><td><strong>60–80 h</strong></td><td>Boilerplate, configuración</td></tr>
+      <tr><td><span class="tag purple">1</span></td><td>Motor de combate Gen IV completo</td><td><strong>100–140 h</strong></td><td>Base de datos Pokémon, movimientos</td></tr>
+      <tr><td><span class="tag gold">2</span></td><td>Kanto + historia de Kael Acto I</td><td><strong>160–220 h</strong></td><td>Mapas, diálogos NPC, misiones</td></tr>
+      <tr><td><span class="tag teal">3</span></td><td>Motor de misiones + crossover framework</td><td><strong>60–80 h</strong></td><td>Lore, variaciones de texto offline</td></tr>
+      <tr><td><span class="tag red">4</span></td><td>Johto + Hoenn + Sinnoh (Actos II-IV)</td><td><strong>320–420 h</strong></td><td>Assets, diálogos masivos, mapas</td></tr>
+      <tr><td><span class="tag purple">5</span></td><td>Unova → Paldea (Actos V-IX)</td><td><strong>380–500 h</strong></td><td>Contenido, misiones crossover</td></tr>
+      <tr><td><span class="tag red">6</span></td><td>CIPHER OMEGA + post-game</td><td><strong>100–140 h</strong></td><td>Diálogos de jefes, escenas finales</td></tr>
+      <tr style="background:rgba(212,160,23,0.03)"><td colspan="2"><strong>TOTAL</strong></td><td><strong style="color:var(--gold-light)">~1,160–1,580 h</strong></td><td><span style="color:var(--muted);font-size:0.82rem;">~30% menos vs sin IA</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ OLLAMA ══════════ -->
+  <div class="section-title"><span>🦙</span> Ollama — La IA que No Rompe Nada</div>
+
+  <div class="highlight-box epic">
+    <div class="hl-label">Regla de Oro</div>
+    <p><strong style="color:var(--text-bright)">Ollama no toca el runtime del juego. Punto.</strong> Todo lo que genera se guarda como JSON estático antes de que el juego arranque. El juego solo lee archivos. Si Ollama falla, el juego nunca se entera. Piezas pequeñas, funcionales, aisladas.</p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="model-card" style="border-color:var(--teal)">
+        <h4 style="color:var(--teal)">✓ Diálogos NPC offline</h4>
+        <p>Un script Node genera 3-5 variaciones por NPC antes de jugar. Se guardan en JSON. El juego las rota. Ollama no está vivo durante la partida.</p>
+        <div class="specs"><span class="risk safe">Sin riesgo</span><span class="tag teal">Build-time</span><span class="tag blue">JSON output</span></div>
+      </div>
+      <div class="model-card" style="border-color:var(--teal)">
+        <h4 style="color:var(--teal)">✓ Entradas del Pokédex de Kael</h4>
+        <p>900+ entradas escritas desde la perspectiva de Kael. "Este Pokémon lo vi por primera vez en Hoenn, el día que—". Perfectas para Ollama: repetitivas, bajo riesgo.</p>
+        <div class="specs"><span class="risk safe">Sin riesgo</span><span class="tag teal">Build-time</span></div>
+      </div>
+      <div class="model-card" style="border-color:var(--teal)">
+        <h4 style="color:var(--teal)">✓ Lore y descripciones de regiones</h4>
+        <p>Carteles, libros en el mundo, leyendas locales. Contenido de sabor. Siempre revisable, nunca crítico para mecánicas.</p>
+        <div class="specs"><span class="risk safe">Sin riesgo</span><span class="tag teal">Build-time</span></div>
+      </div>
+    </div>
+    <div>
+      <div class="model-card" style="border-color:var(--red)">
+        <h4 style="color:var(--red)">✗ Combate / decisiones de batalla</h4>
+        <p>Los entrenadores NPC usan árboles de decisión pura. Ollama es demasiado lento (~200-800ms) para turnos que esperan respuesta instantánea.</p>
+        <div class="specs"><span class="risk danger">Nunca</span></div>
+      </div>
+      <div class="model-card" style="border-color:var(--red)">
+        <h4 style="color:var(--red)">✗ Stats, drops, RNG</h4>
+        <p>Todo mecánico va por fórmulas exactas. La coherencia de combate no puede depender de un modelo que varía su output.</p>
+        <div class="specs"><span class="risk danger">Nunca</span></div>
+      </div>
+      <div class="model-card" style="border-color:var(--gold)">
+        <h4 style="color:var(--gold-light)">⚡ Rumores dinámicos opcionales</h4>
+        <p>Runtime SOLO con template fijo, max 30 tokens, fallback inmediato si falla. NPCs comentando lo que Kael hizo en la región anterior.</p>
+        <div class="specs"><span class="risk medium">Bajo riesgo</span><span class="tag gold">Con fallback</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card dark">
+    <h3 style="color:var(--gold-light);">🦙 Modelos recomendados</h3>
+    <table style="font-size:0.88rem;">
+      <thead><tr><th>Modelo</th><th>RAM</th><th>Velocidad</th><th>Uso ideal</th></tr></thead>
+      <tbody>
+        <tr><td><span class="tag teal">llama3.2:3b</span></td><td>~2 GB</td><td style="color:var(--teal)">Rápido</td><td><strong>Recomendado principal.</strong> Diálogos NPC, lore, misiones</td></tr>
+        <tr><td><span class="tag gold">phi3.5:3.8b</span></td><td>~2.5 GB</td><td style="color:var(--gold)">Rápido</td><td>Pokédex de Kael, entradas narrativas</td></tr>
+        <tr><td><span class="tag purple">mistral:7b-q4</span></td><td>~4 GB</td><td style="color:var(--muted)">Moderado</td><td>Diálogos de jefes finales — máxima calidad</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ ASSETS ══════════ -->
+  <div class="section-title"><span>🎨</span> Assets — El Stack "Todo con IA"</div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🗺️</div>
+    <div class="tool-info">
+      <h4>LDtk — Level Designer Toolkit <span style="color:var(--teal);font-size:0.72rem;">(Gratis)</span></h4>
+      <p>El editor de mapas más moderno para indie. Auto-rules inteligentes: defines reglas visuales y el editor aplica tiles automáticamente. Exporta JSON nativo para PixiJS. Dramáticamente más rápido que Tiled para proyectos grandes. Creado por el dev de Dead Cells.</p>
+      <div class="tags"><span class="tag teal">Gratis</span><span class="tag blue">JSON export</span><span class="tag gold">Auto-rules</span></div>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🐉</div>
+    <div class="tool-info">
+      <h4>PokeAPI Sprites — Repositorio GitHub <span style="color:var(--teal);font-size:0.72rem;">(Descarga directa)</span></h4>
+      <p>Todos los sprites oficiales de Gen I-IX: front, back, shiny, hembra, animados. Paquete descargable del repositorio GitHub de PokeAPI. Para uso personal es la base perfecta — 900+ Pokémon listos el día uno.</p>
+      <div class="tags"><span class="tag teal">Gratis</span><span class="tag blue">Gen I-IX</span><span class="tag purple">Shiny incluidos</span></div>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🎨</div>
+    <div class="tool-info">
+      <h4>Stable Diffusion + PixelArt LoRA <span style="color:var(--teal);font-size:0.72rem;">(Gratis local)</span></h4>
+      <p>Con ComfyUI corres SD localmente. Los modelos PixelArt LoRA generan sprites en estilo GBA/DS con precisión. Úsalo para: NPCs originales, backgrounds de batalla únicos, bosses del crossover, sprites de Kael y sus compañeros.</p>
+      <div class="tags"><span class="tag teal">Local sin cloud</span><span class="tag purple">Pixel art style</span><span class="tag blue">Batch generation</span></div>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">✏️</div>
+    <div class="tool-info">
+      <h4>Aseprite <span style="color:var(--gold);font-size:0.72rem;">($20 o compila gratis desde GitHub)</span></h4>
+      <p>El editor de pixel art estándar. Para ajustar sprites generados por IA, animar al personaje principal, o crear assets únicos. Scripting en Lua para automatizar tareas repetitivas. Compila el source desde GitHub sin costo.</p>
+      <div class="tags"><span class="tag gold">Pixel art</span><span class="tag blue">Animación</span><span class="tag teal">Scripting Lua</span></div>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🎵</div>
+    <div class="tool-info">
+      <h4>Suno AI + MIDIs comunitarios → OGG</h4>
+      <p>Para BGMs originales (temas de Kael, CIPHER OMEGA): Suno AI con prompts como "orchestral dark RPG battle theme, solo piano intro building to full orchestra". Para las canciones originales de Pokémon: MIDIs de VGMusic.com + soundfont GBA → conversión a OGG.</p>
+      <div class="tags"><span class="tag teal">Suno gratis tier</span><span class="tag blue">VGMusic free</span><span class="tag gold">OGG para Howler.js</span></div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ ROADMAP ══════════ -->
+  <div class="section-title"><span>🚀</span> Roadmap con Horas</div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-header">
+        <span class="tl-title">Fase 0 — Engine Base</span>
+        <span class="tl-time">~2-3 semanas</span>
+        <span class="tl-hours">60–80 h</span>
+      </div>
+      <div class="card">
+        <ul class="check" style="font-size:0.92rem;">
+          <li>Vite + TypeScript + PixiJS 8 funcionando</li>
+          <li>Personaje moviéndose con colisiones en mapa LDtk</li>
+          <li>Escenas: overworld → combate → menú</li>
+          <li>Input: teclado + touch + gamepad</li>
+          <li>Tauri 2 corriendo en desktop</li>
+          <li>Script de generación de diálogos con Ollama local</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px;background:rgba(26,188,156,0.06);border-radius:3px;border:1px solid rgba(26,188,156,0.15);">
+          <span style="font-family:'Cinzel',serif;font-size:0.62rem;color:var(--teal);letter-spacing:2px;text-transform:uppercase;">Milestone</span>
+          <p style="font-size:0.9rem;margin-top:4px;">Kael camina en Pallet Town. Ollama genera diálogos NPC en JSON.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-header">
+        <span class="tl-title">Fase 1 — Motor de Combate</span>
+        <span class="tl-time">~4-5 semanas</span>
+        <span class="tl-hours">100–140 h</span>
+      </div>
+      <div class="card">
+        <ul class="check" style="font-size:0.92rem;">
+          <li>Pokédex Gen I-IX en JSON (Codex CLI lo genera)</li>
+          <li>Fórmula de daño Gen IV exacta, todos los modificadores</li>
+          <li>Sistema de turnos, velocidad, prioridad (-7 a +5)</li>
+          <li>IA de entrenador NPC por árbol de decisión (sin Ollama)</li>
+          <li>EVs, IVs, naturalezas, evoluciones, shinys</li>
+          <li>Mega Evoluciones, Z-Moves como opcionales</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-header">
+        <span class="tl-title">Fase 2 — Kanto: Acto I de Kael</span>
+        <span class="tl-time">~7-9 semanas</span>
+        <span class="tl-hours">160–220 h</span>
+      </div>
+      <div class="card">
+        <ul class="check" style="font-size:0.92rem;">
+          <li>Mapas completos de Kanto en LDtk, tilesets Gen IV community</li>
+          <li>Arco Team Rocket completo con diálogos scripted</li>
+          <li>Historia de Kael Acto I: partida, primeras pistas de Damien</li>
+          <li>Mira y Rhys presentados con sus arcos iniciales</li>
+          <li>15+ misiones secundarias, 3 misiones ocultas</li>
+          <li>Diálogos NPC generados con Ollama offline → JSON</li>
+        </ul>
+        <div style="margin-top:14px;padding:10px;background:rgba(192,57,43,0.06);border-radius:3px;border:1px solid rgba(192,57,43,0.15);">
+          <span style="font-family:'Cinzel',serif;font-size:0.62rem;color:var(--red);letter-spacing:2px;text-transform:uppercase;">Milestone</span>
+          <p style="font-size:0.9rem;margin-top:4px;">Kanto completable. Ya tienes un juego. La historia de Kael está en marcha.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-header">
+        <span class="tl-title">Fase 3 — Framework de Crossovers</span>
+        <span class="tl-time">~3-4 semanas</span>
+        <span class="tl-hours">60–80 h</span>
+      </div>
+      <div class="card">
+        <ul class="check" style="font-size:0.92rem;">
+          <li>Motor de misiones JSON declarativo (triggers, objetivos, recompensas)</li>
+          <li>Sistema de flags globales para coherencia interregional</li>
+          <li>Primeros arcos crossover activos (Rocket → Galactic)</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-header">
+        <span class="tl-title">Fases 4-5 — Las 8 Regiones Restantes</span>
+        <span class="tl-time">~30-40 semanas</span>
+        <span class="tl-hours">700–920 h</span>
+      </div>
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          <span class="tag blue">Johto ~110h</span>
+          <span class="tag gold">Hoenn ~115h</span>
+          <span class="tag purple">Sinnoh ~120h</span>
+          <span class="tag red">Unova ~95h</span>
+          <span class="tag teal">Kalos ~90h</span>
+          <span class="tag blue">Alola ~90h</span>
+          <span class="tag purple">Galar ~95h</span>
+          <span class="tag gold">Paldea ~100h</span>
+        </div>
+        <p style="font-size:0.9rem;color:var(--muted);">Cada región incluye: mapas, arco criminal, liga, misiones secundarias, legendario con puzzle, y su contribución al arco de Kael y CIPHER OMEGA.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-header">
+        <span class="tl-title">Fase 6 — CIPHER OMEGA + Post-Game</span>
+        <span class="tl-time">~6-7 semanas</span>
+        <span class="tl-hours">100–140 h</span>
+      </div>
+      <div class="card">
+        <ul class="check" style="font-size:0.92rem;">
+          <li>Arco final en la Distorsión: 4 batallas de jefe en serie</li>
+          <li>Escena final con Damien Voss — diálogo con mistral:7b</li>
+          <li>Resolución de los arcos de Mira, Rhys y Sera</li>
+          <li>Battle Frontier interdimensional</li>
+          <li>Torneo de Campeones de las 9 regiones</li>
+          <li>Modo difícil Nuzlocke opcional con muerte permanente de compañeros</li>
+        </ul>
+        <div style="margin-top:14px;padding:14px;background:linear-gradient(135deg,rgba(212,160,23,0.08),rgba(0,0,0,0));border-radius:3px;border:1px solid rgba(212,160,23,0.2);">
+          <span style="font-family:'Cinzel',serif;font-size:0.62rem;color:var(--gold);letter-spacing:2px;text-transform:uppercase;">Milestone Final</span>
+          <p style="font-size:0.95rem;margin-top:6px;font-style:italic;">La historia de Kael Voss termina. Y el jugador la va a recordar. <span class="shiny">✦ Obra Maestra</span></p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════ STACK TÉCNICO ══════════ -->
+  <div class="section-title"><span>⚙️</span> Stack Técnico Final</div>
+
+  <div class="grid-2">
+    <div class="card gold">
+      <h3>Código & Engine</h3>
+      <table style="font-size:0.88rem;">
+        <tr><td style="color:var(--muted)">Lenguaje</td><td><span class="tag blue">TypeScript 5</span></td></tr>
+        <tr><td style="color:var(--muted)">Bundler</td><td><span class="tag blue">Vite 5</span></td></tr>
+        <tr><td style="color:var(--muted)">Renderer</td><td><span class="tag blue">PixiJS 8</span> (WebGL2)</td></tr>
+        <tr><td style="color:var(--muted)">Estado</td><td><span class="tag purple">Zustand</span></td></tr>
+        <tr><td style="color:var(--muted)">Audio</td><td><span class="tag gold">Howler.js</span></td></tr>
+        <tr><td style="color:var(--muted)">Desktop</td><td><span class="tag teal">Tauri 2</span></td></tr>
+        <tr><td style="color:var(--muted)">Mobile</td><td><span class="tag gold">Capacitor 6</span></td></tr>
+        <tr><td style="color:var(--muted)">Mapas editor</td><td><span class="tag teal">LDtk</span></td></tr>
+        <tr><td style="color:var(--muted)">IA en juego</td><td><span class="tag gray">Ninguna</span> — solo JSONs</td></tr>
+      </table>
+    </div>
+    <div class="card teal">
+      <h3>Assets & Generación</h3>
+      <table style="font-size:0.88rem;">
+        <tr><td style="color:var(--muted)">Tilesets</td><td>Gen IV community packs</td></tr>
+        <tr><td style="color:var(--muted)">Sprites Pokémon</td><td>PokeAPI GitHub repo</td></tr>
+        <tr><td style="color:var(--muted)">Sprites custom</td><td><span class="tag purple">Stable Diffusion</span> + LoRA</td></tr>
+        <tr><td style="color:var(--muted)">Pixel art edit</td><td><span class="tag gold">Aseprite</span></td></tr>
+        <tr><td style="color:var(--muted)">Música nueva</td><td><span class="tag teal">Suno AI</span></td></tr>
+        <tr><td style="color:var(--muted)">Música original</td><td>MIDIs → OGG</td></tr>
+        <tr><td style="color:var(--muted)">Diálogos offline</td><td><span class="tag teal">Ollama llama3.2:3b</span></td></tr>
+        <tr><td style="color:var(--muted)">Jefes finales</td><td><span class="tag purple">Ollama mistral:7b</span></td></tr>
+        <tr><td style="color:var(--muted)">Código repetitivo</td><td><span class="tag blue">Codex CLI</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════ FOOTER ════════════════════════════ -->
+<footer>
+  <div class="footer-title">Pokémon MEGA — La Leyenda de Kael Voss</div>
+  <div class="footer-sub">Plan Maestro v2.1 · Proyecto personal de uso exclusivo privado</div>
+  <div style="margin-top:16px;font-family:'Cinzel',serif;font-size:0.6rem;letter-spacing:3px;color:var(--muted);opacity:0.5;text-transform:uppercase;">
+    Pokémon © Nintendo / Game Freak / The Pokémon Company
+  </div>
+</footer>
+
+</body>
+</html>

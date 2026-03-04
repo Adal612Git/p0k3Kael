@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pokémon MEGA — Plan Maestro v2</title>
+<style>
+  :root {
+    --red: #e63946;
+    --dark: #1a1a2e;
+    --darker: #0f0f1a;
+    --card: #16213e;
+    --card2: #1e2a4a;
+    --blue: #4cc9f0;
+    --purple: #7209b7;
+    --green: #06d6a0;
+    --yellow: #ffd60a;
+    --orange: #f77f00;
+    --text: #e0e0e0;
+    --muted: #8892a4;
+    --border: #2a3a5c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--darker); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.7; font-size: 15px; }
+
+  header {
+    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a3e 50%, #0f0f1a 100%);
+    border-bottom: 2px solid var(--red);
+    padding: 60px 40px 50px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(230,57,70,0.12) 0%, transparent 70%); }
+  .pokeball-icon { font-size: 64px; display: block; margin-bottom: 16px; filter: drop-shadow(0 0 20px rgba(230,57,70,0.5)); }
+  header h1 { font-size: 3rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase; background: linear-gradient(90deg, var(--red), #ff6b6b, var(--blue)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; position: relative; }
+  header .subtitle { font-size: 1.1rem; color: var(--muted); margin-top: 10px; letter-spacing: 2px; text-transform: uppercase; position: relative; }
+  .badge { display: inline-block; background: rgba(230,57,70,0.15); border: 1px solid rgba(230,57,70,0.4); color: #ff6b6b; font-size: 0.75rem; padding: 3px 12px; border-radius: 20px; margin-top: 12px; letter-spacing: 1px; text-transform: uppercase; position: relative; }
+  .badge.green { background: rgba(6,214,160,0.15); border-color: rgba(6,214,160,0.4); color: var(--green); }
+  .badge.blue { background: rgba(76,201,240,0.15); border-color: rgba(76,201,240,0.4); color: var(--blue); }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+
+  .section-title { font-size: 1.5rem; font-weight: 800; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+  .section-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+  .section-title span.icon { font-size: 1.4rem; }
+
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+  .card.highlight { border-color: var(--red); background: rgba(230,57,70,0.05); }
+  .card.blue { border-color: rgba(76,201,240,0.4); background: rgba(76,201,240,0.04); }
+  .card.green { border-color: rgba(6,214,160,0.4); background: rgba(6,214,160,0.04); }
+  .card.purple { border-color: rgba(114,9,183,0.5); background: rgba(114,9,183,0.05); }
+  .card.yellow { border-color: rgba(255,214,10,0.4); background: rgba(255,214,10,0.04); }
+  .card.orange { border-color: rgba(247,127,0,0.4); background: rgba(247,127,0,0.04); }
+  .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; color: #fff; display: flex; align-items: center; gap: 8px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+  @media (max-width: 700px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } header h1 { font-size: 2rem; } }
+
+  .tag { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; margin: 2px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .tag.red { background: rgba(230,57,70,0.2); color: #ff6b6b; border: 1px solid rgba(230,57,70,0.3); }
+  .tag.blue { background: rgba(76,201,240,0.15); color: var(--blue); border: 1px solid rgba(76,201,240,0.3); }
+  .tag.green { background: rgba(6,214,160,0.15); color: var(--green); border: 1px solid rgba(6,214,160,0.3); }
+  .tag.yellow { background: rgba(255,214,10,0.15); color: var(--yellow); border: 1px solid rgba(255,214,10,0.3); }
+  .tag.purple { background: rgba(157,78,221,0.2); color: #c77dff; border: 1px solid rgba(157,78,221,0.3); }
+  .tag.orange { background: rgba(247,127,0,0.2); color: #ffb347; border: 1px solid rgba(247,127,0,0.3); }
+  .tag.gray { background: rgba(136,146,164,0.2); color: var(--muted); border: 1px solid rgba(136,146,164,0.2); }
+
+  ul.check { list-style: none; padding: 0; }
+  ul.check li { padding: 5px 0 5px 24px; position: relative; color: var(--text); }
+  ul.check li::before { content: '✓'; position: absolute; left: 0; color: var(--green); font-weight: 700; }
+  ul.cross li::before { content: '→'; color: var(--blue); }
+  ul.block li::before { content: '✗'; color: var(--red); }
+
+  .timeline { position: relative; padding-left: 32px; }
+  .timeline::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(to bottom, var(--red), var(--blue), var(--green)); }
+  .phase { position: relative; margin-bottom: 32px; }
+  .phase::before { content: ''; position: absolute; left: -26px; top: 8px; width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--blue); background: var(--darker); box-shadow: 0 0 8px var(--blue); }
+  .phase-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .phase-num { background: var(--red); color: #fff; font-size: 0.75rem; font-weight: 800; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .phase h3 { font-size: 1.1rem; font-weight: 700; color: #fff; }
+  .phase .duration { color: var(--yellow); font-size: 0.8rem; font-weight: 600; margin-left: auto; }
+  .phase .hours { color: var(--blue); font-size: 0.78rem; font-weight: 600; background: rgba(76,201,240,0.1); padding: 2px 8px; border-radius: 10px; border: 1px solid rgba(76,201,240,0.2); }
+
+  .code-block { background: #0a0a15; border: 1px solid #2a3a5c; border-radius: 8px; padding: 16px; font-family: 'Fira Code', 'Courier New', monospace; font-size: 0.82rem; color: #a8d8ea; overflow-x: auto; margin: 12px 0; line-height: 1.6; }
+  .code-block .comment { color: #4a6080; }
+  .code-block .key { color: #c77dff; }
+  .code-block .val { color: var(--green); }
+  .code-block .str { color: var(--yellow); }
+
+  .stat-row { margin: 8px 0; }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-bottom: 4px; display: flex; justify-content: space-between; }
+  .stat-bar { height: 6px; background: #1a2a3a; border-radius: 3px; overflow: hidden; }
+  .stat-fill { height: 100%; border-radius: 3px; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  th { background: rgba(76,201,240,0.1); color: var(--blue); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 1px; padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+  td { padding: 10px 14px; border-bottom: 1px solid rgba(42,58,92,0.5); vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .divider { height: 1px; background: var(--border); margin: 48px 0; }
+
+  .highlight-box { background: linear-gradient(135deg, rgba(230,57,70,0.08), rgba(76,201,240,0.06)); border: 1px solid rgba(230,57,70,0.3); border-radius: 12px; padding: 24px; margin: 24px 0; }
+  .highlight-box .label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 2px; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+  .highlight-box.ollama { border-color: rgba(6,214,160,0.4); background: linear-gradient(135deg, rgba(6,214,160,0.06), rgba(76,201,240,0.04)); }
+  .highlight-box.ollama .label { color: var(--green); }
+
+  .big-number { font-size: 2.5rem; font-weight: 900; line-height: 1; margin-bottom: 4px; }
+
+  .shiny { background: linear-gradient(90deg, #ffd700, #ff8c00, #ffd700); background-size: 200%; animation: shimmer 2s infinite; -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 800; }
+  @keyframes shimmer { 0% { background-position: 0% } 100% { background-position: 200% } }
+
+  /* HOUR METER */
+  .hour-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0; }
+  .hour-card { background: var(--card2); border-radius: 10px; padding: 16px; text-align: center; border: 1px solid var(--border); }
+  .hour-card .hrs { font-size: 1.8rem; font-weight: 900; line-height: 1; }
+  .hour-card .label { font-size: 0.72rem; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: 1px; }
+  .hour-card .detail { font-size: 0.78rem; color: var(--muted); margin-top: 6px; }
+
+  /* OLLAMA MODEL CARDS */
+  .model-card { background: var(--card2); border-radius: 10px; padding: 16px; border-left: 3px solid; margin-bottom: 10px; }
+  .model-card h4 { font-size: 0.92rem; font-weight: 700; margin-bottom: 4px; }
+  .model-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .model-card .specs { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+
+  /* ASSET TOOL CARD */
+  .tool-card { background: var(--card2); border-radius: 10px; padding: 18px; margin-bottom: 10px; display: grid; grid-template-columns: auto 1fr; gap: 14px; align-items: start; }
+  .tool-icon { font-size: 2rem; line-height: 1; }
+  .tool-info h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; color: #fff; }
+  .tool-info p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+  .tool-info .tags { margin-top: 8px; }
+
+  /* WORKFLOW */
+  .workflow { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .wf-step { background: var(--card2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 0.83rem; font-weight: 600; }
+  .wf-arrow { color: var(--muted); font-size: 1.2rem; }
+
+  /* RISK INDICATOR */
+  .risk { display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; }
+  .risk.safe { background: rgba(6,214,160,0.15); color: var(--green); border: 1px solid rgba(6,214,160,0.3); }
+  .risk.medium { background: rgba(255,214,10,0.15); color: var(--yellow); border: 1px solid rgba(255,214,10,0.3); }
+  .risk.danger { background: rgba(230,57,70,0.15); color: #ff6b6b; border: 1px solid rgba(230,57,70,0.3); }
+
+  p { margin-bottom: 10px; }
+  p:last-child { margin-bottom: 0; }
+  .sep { margin: 32px 0; }
+  footer { text-align: center; padding: 40px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.82rem; margin-top: 60px; }
+  footer strong { color: var(--text); }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="pokeball-icon">⚔️</span>
+  <h1>Pokémon MEGA</h1>
+  <p class="subtitle">Plan Maestro de Desarrollo — v2.0</p>
+  <div style="margin-top:12px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+    <span class="badge">🔒 Proyecto Personal</span>
+    <span class="badge green">🦙 Ollama Local</span>
+    <span class="badge blue">🎨 Assets con IA</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="sep"></div>
+
+  <!-- ═══════════════════════════════ RESUMEN DE HORAS ═══════════════════════════════ -->
+  <div class="section-title"><span class="icon">⏱️</span> ¿Cuántas Horas Representa el Proyecto?</div>
+
+  <div class="highlight-box">
+    <div class="label">Estimación total honesta</div>
+    <p>Un juego de Pokémon completo con todas las generaciones es literalmente la magnitud de un estudio indie de 5-10 personas trabajando 2 años. <strong>Solo para ti</strong>, con IA ayudando a generar contenido repetitivo, el estimado es el siguiente. No es para asustarte, es para que planees sprints realistas.</p>
+  </div>
+
+  <div class="hour-grid">
+    <div class="hour-card">
+      <div class="hrs" style="color:var(--green)">~1,400</div>
+      <div class="label">Horas totales</div>
+      <div class="detail">Estimado conservador con IA generando assets y contenido</div>
+    </div>
+    <div class="hour-card">
+      <div class="hrs" style="color:var(--blue)">~1.5 años</div>
+      <div class="label">A 20 hrs/semana</div>
+      <div class="detail">Ritmo de hobbyist dedicado, fines de semana full</div>
+    </div>
+    <div class="hour-card">
+      <div class="hrs" style="color:var(--yellow)">~3 años</div>
+      <div class="label">A 10 hrs/semana</div>
+      <div class="detail">Ritmo relajado, algunas horas diarias</div>
+    </div>
+    <div class="hour-card">
+      <div class="hrs" style="color:var(--orange)">~8 meses</div>
+      <div class="label">A 40 hrs/semana</div>
+      <div class="detail">Full time. Solo si renuncias a todo lo demás 😅</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>📊 Desglose por fase</h3>
+    <table>
+      <thead>
+        <tr>
+          <th>Fase</th>
+          <th>Contenido</th>
+          <th>Horas estimadas</th>
+          <th>IA ayuda en</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag blue">Fase 0</span></td>
+          <td>Engine base, tilemap, input, escenas</td>
+          <td><strong>60 – 80 h</strong></td>
+          <td>Generar boilerplate, config</td>
+        </tr>
+        <tr>
+          <td><span class="tag purple">Fase 1</span></td>
+          <td>Motor de combate completo Gen IV</td>
+          <td><strong>100 – 140 h</strong></td>
+          <td>Datos de movimientos, cálculos</td>
+        </tr>
+        <tr>
+          <td><span class="tag yellow">Fase 2</span></td>
+          <td>Kanto completo (MVP jugable)</td>
+          <td><strong>160 – 220 h</strong></td>
+          <td>Mapas, diálogos NPC, misiones</td>
+        </tr>
+        <tr>
+          <td><span class="tag green">Fase 3</span></td>
+          <td>Motor de misiones + Ollama integrado</td>
+          <td><strong>60 – 80 h</strong></td>
+          <td>Generar variaciones de texto offline</td>
+        </tr>
+        <tr>
+          <td><span class="tag orange">Fase 4</span></td>
+          <td>Johto + Hoenn + Sinnoh (las 3 más queridas)</td>
+          <td><strong>300 – 420 h</strong></td>
+          <td>Sprites, tiles, mapas, diálogos masivos</td>
+        </tr>
+        <tr>
+          <td><span class="tag red">Fase 5</span></td>
+          <td>Unova → Paldea + crossovers</td>
+          <td><strong>380 – 500 h</strong></td>
+          <td>Assets, misiones crossover, lore</td>
+        </tr>
+        <tr>
+          <td><span class="tag red">Fase 6</span></td>
+          <td>Arco final CIPHER OMEGA + post-game</td>
+          <td><strong>100 – 140 h</strong></td>
+          <td>Diálogos de jefes, cinemáticas</td>
+        </tr>
+        <tr style="background:rgba(255,255,255,0.03)">
+          <td colspan="2"><strong>TOTAL</strong></td>
+          <td><strong style="color:var(--green)">~1,160 – 1,580 h</strong></td>
+          <td><span style="color:var(--muted);font-size:0.82rem;">~30% reducido vs sin IA</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:12px;">💡 <strong>Consejo real:</strong> Lanza a Kanto completo como tu "v1.0". Es un juego en sí mismo y valida que todo funciona. Las demás regiones son expansiones. No te presiones a terminar todo de una.</p>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════ OLLAMA ═══════════════════════════════ -->
+  <div class="section-title"><span class="icon">🦙</span> Ollama — Cómo Usarlo SIN que Rompa Nada</div>
+
+  <div class="highlight-box ollama">
+    <div class="label">Regla de oro para este proyecto</div>
+    <p><strong>Ollama no toca el runtime del juego.</strong> Punto. Todo lo que Ollama genera se guarda como archivos JSON estáticos antes de que el juego arranque. El juego solo lee JSONs. Si Ollama falla, el juego nunca se entera porque ya tiene sus datos. Piezas pequeñas, funcionales, aisladas.</p>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <h3 style="margin-bottom:12px;font-size:0.95rem;text-transform:uppercase;letter-spacing:1px;color:var(--green);">✅ Tareas donde Ollama SÍ aporta valor</h3>
+
+      <div class="model-card" style="border-color:var(--green)">
+        <h4>📝 Generación masiva de diálogos NPC (offline)</h4>
+        <p>Antes de jugar, un script de Node corre Ollama y genera 3-5 variaciones de diálogo para cada NPC. Se guardan en JSON. El juego los lee y rota. <strong>Ollama no está vivo durante el juego</strong>. Si genera basura, la editas antes de jugar.</p>
+        <div class="specs">
+          <span class="risk safe">✓ Sin riesgo</span>
+          <span class="tag green">Build-time</span>
+          <span class="tag blue">JSON output</span>
+        </div>
+      </div>
+
+      <div class="model-card" style="border-color:var(--green)">
+        <h4>📖 Entradas del Pokédex personalizadas</h4>
+        <p>Generar entradas del Pokédex al estilo "tus propias palabras" para todos los Pokémon (900+ entradas). Tarea perfecta: repetitiva, bajo riesgo, la lees y apruebas batch por batch.</p>
+        <div class="specs">
+          <span class="risk safe">✓ Sin riesgo</span>
+          <span class="tag green">Build-time</span>
+        </div>
+      </div>
+
+      <div class="model-card" style="border-color:var(--green)">
+        <h4>🗺️ Descripciones de misiones y lore de regiones</h4>
+        <p>Generar los textos de "briefing" de misiones, historias de ciudades, carteles en el mundo. Contenido de sabor. Siempre revisable, nunca crítico para la mecánica.</p>
+        <div class="specs">
+          <span class="risk safe">✓ Sin riesgo</span>
+          <span class="tag green">Build-time</span>
+        </div>
+      </div>
+
+      <div class="model-card" style="border-color:var(--yellow)">
+        <h4>💬 Rumores de NPCs dinámicos (con límites)</h4>
+        <p>Esto SÍ puede ser runtime, PERO con estructura estricta: Ollama genera el texto dentro de un template fijo ("El entrenador X dijo que..."). Max 30 tokens. Template valida el output. Si falla validación → texto de fallback del JSON.</p>
+        <div class="specs">
+          <span class="risk medium">⚡ Bajo riesgo</span>
+          <span class="tag yellow">Runtime optional</span>
+          <span class="tag blue">Con fallback</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="margin-bottom:12px;font-size:0.95rem;text-transform:uppercase;letter-spacing:1px;color:var(--red);">❌ Tareas donde Ollama NO debe meterse</h3>
+
+      <div class="model-card" style="border-color:var(--red)">
+        <h4>⚔️ Decisiones de combate</h4>
+        <p>Los entrenadores NPC usan lógica determinística (árboles de decisión, heurísticas). Ollama es demasiado lento (~200-800ms) para un juego que espera respuesta instantánea. Los turnos se romperían.</p>
+        <div class="specs"><span class="risk danger">✗ Nunca</span></div>
+      </div>
+
+      <div class="model-card" style="border-color:var(--red)">
+        <h4>🎲 Generación de stats / drops / RNG</h4>
+        <p>Todo lo que es mecánico va por fórmulas exactas y RNG seedeado. Nada de IA. La coherencia de combate no puede depender de un modelo que varía su output.</p>
+        <div class="specs"><span class="risk danger">✗ Nunca</span></div>
+      </div>
+
+      <div class="model-card" style="border-color:var(--red)">
+        <h4>🗺️ Generación de mapas en tiempo real</h4>
+        <p>Ollama no entiende de spatial data. Los mapas van en Tiled → JSON. Se generan antes de jugar, no durante. Intentar que Ollama genere mapas al vuelo es pedirle que falle.</p>
+        <div class="specs"><span class="risk danger">✗ Nunca</span></div>
+      </div>
+
+      <div class="model-card" style="border-color:var(--orange)">
+        <h4>🧠 Comportamiento de personajes en tiempo real</h4>
+        <p>Los NPCs tienen rutas, scripts y estados definidos en JSON. Ollama puede <em>generar</em> esos scripts offline, pero no controla el NPC en vivo. Si quieres que un villano "reaccione" a tus acciones → usa flags de estado + diálogos pre-generados, no Ollama en vivo.</p>
+        <div class="specs"><span class="risk medium">⚡ Solo offline</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card blue">
+    <h3>🦙 Modelos de Ollama recomendados para esto</h3>
+    <table>
+      <thead>
+        <tr><th>Modelo</th><th>RAM</th><th>Velocidad</th><th>Calidad texto</th><th>Para qué usarlo</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag blue">llama3.2:1b</span></td>
+          <td>~1 GB</td>
+          <td><span style="color:var(--green)">Ultra rápido</span></td>
+          <td>Básica</td>
+          <td>Variaciones de diálogo simples, tooltips</td>
+        </tr>
+        <tr>
+          <td><span class="tag green">llama3.2:3b</span></td>
+          <td>~2 GB</td>
+          <td><span style="color:var(--green)">Rápido</span></td>
+          <td>Buena</td>
+          <td><strong>El más recomendado</strong>: diálogos, lore, misiones</td>
+        </tr>
+        <tr>
+          <td><span class="tag yellow">phi3.5:3.8b</span></td>
+          <td>~2.5 GB</td>
+          <td><span style="color:var(--yellow)">Rápido</span></td>
+          <td>Muy buena</td>
+          <td>Entrradas de Pokédex con narrativa, crossover lore</td>
+        </tr>
+        <tr>
+          <td><span class="tag orange">mistral:7b-q4</span></td>
+          <td>~4 GB</td>
+          <td><span style="color:var(--orange)">Moderado</span></td>
+          <td>Excelente</td>
+          <td>Diálogos de jefes finales, narrativas complejas</td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="font-size:0.82rem;color:var(--muted);margin-top:12px;">Para este proyecto empieza con <strong>llama3.2:3b</strong>. Es el punto dulce entre velocidad de generación batch y calidad de texto. Si necesitas más calidad narrativa en los jefes, sube a mistral:7b-q4 solo para esas escenas.</p>
+  </div>
+
+  <div class="card">
+    <h3>🔧 Flujo de Ollama en el proyecto (build-time)</h3>
+    <div class="workflow">
+      <div class="wf-step">✏️ Tú defines plantilla de misión en YAML</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">🦙 Script Node llama Ollama local</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">📦 Output validado → JSON</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">👁️ Tú revisas y apruebas</div>
+      <div class="wf-arrow">→</div>
+      <div class="wf-step">🎮 Juego lee JSON. Fin.</div>
+    </div>
+    <div class="code-block">
+<span class="comment">// scripts/generate-npc-dialogs.ts  (se corre UNA VEZ, no en el juego)</span>
+<span class="key">import</span> Ollama <span class="key">from</span> <span class="str">'ollama'</span>;
+<span class="key">import</span> { readNPCTemplates, saveDialogJSON } <span class="key">from</span> <span class="str">'./utils'</span>;
+
+<span class="key">const</span> npcs = readNPCTemplates(<span class="str">'./data/npcs/kanto.yaml'</span>);
+
+<span class="key">for</span> (<span class="key">const</span> npc <span class="key">of</span> npcs) {
+  <span class="key">const</span> response = <span class="key">await</span> Ollama.generate({
+    model: <span class="str">'llama3.2:3b'</span>,
+    prompt: <span class="str">`Eres escritor de diálogos para un videojuego RPG estilo Pokémon.
+      NPC: ${npc.name}, tipo: ${npc.role}, ubicación: ${npc.location}
+      Estado del mundo: ${npc.worldState}
+      Genera EXACTAMENTE 3 variaciones de diálogo cortas (máx 2 oraciones c/u).
+      Responde SOLO en JSON: {"dialogs": ["...", "...", "..."]}`</span>,
+    <span class="key">options</span>: { temperature: <span class="val">0.7</span>, num_predict: <span class="val">120</span> }
+  });
+
+  <span class="key">const</span> parsed = JSON.parse(response.response); <span class="comment">// Validar o fallback</span>
+  saveDialogJSON(npc.id, parsed.dialogs);
+  console.log(<span class="str">`✓ ${npc.name}`</span>);
+}
+
+<span class="comment">// Resultado: data/dialogs/kanto_npc_dialogs.json</span>
+<span class="comment">// El juego simplemente hace: import dialogs from './data/dialogs/kanto_npc_dialogs.json'</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════ ASSETS ═══════════════════════════════ -->
+  <div class="section-title"><span class="icon">🎨</span> Assets Gráficos — El Stack Completo "Todo con IA"</div>
+
+  <div class="highlight-box">
+    <div class="label">Tu situación real</div>
+    <p>La buena noticia: la comunidad de fangames lleva 20 años construyendo recursos libres (para uso personal). Y hoy existen herramientas de IA que cubren el 90% del trabajo gráfico. No necesitas saber dibujar. Solo necesitas saber prompting, que ya dominas.</p>
+  </div>
+
+  <div class="section-title" style="font-size:1.1rem;margin-top:24px;"><span class="icon">🗺️</span> Mapas y Tilesets</div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🗺️</div>
+    <div class="tool-info">
+      <h4>Tiled Map Editor <span style="color:var(--green);font-size:0.8rem;">(Gratis, open source)</span></h4>
+      <p>El editor de mapas estándar del mundo indie. Exporta a JSON que PixiJS lee nativamente. Tiene auto-tiling, layers, objetos, zonas de colisión. <strong>Todo tu trabajo de mapas va aquí.</strong> Es intuitivo: colocas tiles como pintar con un brush.</p>
+      <div class="tags">
+        <span class="tag green">Gratis</span><span class="tag blue">JSON export</span><span class="tag purple">Autopilot con tilesets</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🤖</div>
+    <div class="tool-info">
+      <h4>LDtk (Level Designer Toolkit) <span style="color:var(--green);font-size:0.8rem;">(Gratis)</span></h4>
+      <p>Alternativa moderna a Tiled, creado por el dev de Dead Cells. Tiene sistemas de <strong>auto-layers inteligentes</strong>: defines reglas ("si hay agua a la derecha, pon esta tile de borde") y el editor las aplica solo. Dramáticamente más rápido que Tiled para mapas grandes. También exporta JSON.</p>
+      <div class="tags">
+        <span class="tag green">Gratis</span><span class="tag yellow">Auto-rules</span><span class="tag blue">JSON export</span><span class="tag orange">Más moderno que Tiled</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card yellow">
+    <h3>🎨 Tilesets ya hechos que puedes usar (uso personal)</h3>
+    <table style="font-size:0.83rem;">
+      <thead><tr><th>Recurso</th><th>Estilo</th><th>Contenido</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Pokémon GBA Tilesets</strong><br><span style="color:var(--muted);font-size:0.78rem;">DeviantArt / Relic Castle</span></td>
+          <td><span class="tag yellow">GBA exacto</span></td>
+          <td>Todos los tilesets de FRLG, Esmeralda, RSE. Listos para Tiled.</td>
+        </tr>
+        <tr>
+          <td><strong>Gen IV DS Tilesets</strong><br><span style="color:var(--muted);font-size:0.78rem;">Relic Castle forums</span></td>
+          <td><span class="tag purple">DS style</span></td>
+          <td>Diamante/Perla/Platino. El estilo que quieres entre GBA y 3DS.</td>
+        </tr>
+        <tr>
+          <td><strong>Luka's Tilesets</strong><br><span style="color:var(--muted);font-size:0.78rem;">PokeCommunity</span></td>
+          <td><span class="tag blue">Mejorado</span></td>
+          <td>Tilesets HD para fangames, basados en gen IV pero con más detalle.</td>
+        </tr>
+        <tr>
+          <td><strong>Kenney.nl RPG Pack</strong><br><span style="color:var(--muted);font-size:0.78rem;">kenney.nl/assets</span></td>
+          <td><span class="tag green">Libre</span></td>
+          <td>Pack genérico de RPG top-down. Gratis, CC0. Útil para placeholder.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="section-title" style="font-size:1.1rem;margin-top:32px;"><span class="icon">🐉</span> Sprites de Pokémon y Personajes</div>
+
+  <div class="grid-2">
+    <div class="tool-card" style="display:block;">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+        <div class="tool-icon">📦</div>
+        <div><h4 style="color:#fff;">PokeAPI Sprites</h4><span class="tag blue">pokemon.com/sprites</span></div>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);">El repositorio más completo: sprites oficiales front/back, shiny, Gen I-IX, machos/hembras, animados. Disponibles en GitHub como paquete descargable. Para uso personal son la base perfecta.</p>
+      <div style="margin-top:8px;"><span class="risk safe">✓ Perfecto para uso personal</span></div>
+    </div>
+
+    <div class="tool-card" style="display:block;">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:8px;">
+        <div class="tool-icon">✏️</div>
+        <div><h4 style="color:#fff;">Aseprite <span style="color:var(--muted);font-size:0.8rem;">($20 o compila gratis)</span></h4></div>
+      </div>
+      <p style="font-size:0.83rem;color:var(--muted);">El editor de pixel art estándar. Si quieres hacer tu propio personaje principal o modificar sprites existentes. Tiene scripting en Lua para automatizar. <strong>Compila el source gratis desde GitHub.</strong></p>
+      <div style="margin-top:8px;"><span class="tag yellow">Pixel art</span><span class="tag blue">Animación</span></div>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:1.1rem;margin-top:32px;"><span class="icon">✨</span> IA para Generar Assets Gráficos</div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🎨</div>
+    <div class="tool-info">
+      <h4>Stable Diffusion + PixelArt LoRA <span style="color:var(--green);font-size:0.8rem;">(Gratis local)</span></h4>
+      <p>Con Automatic1111 o ComfyUI puedes correr SD localmente. Los modelos <strong>Pixel Art LoRA</strong> generan sprites y tiles al estilo GBA/DS con mucha precisión. Úsalo para: backgrounds de batalla únicos, sprites de NPCs originales, iconos de items, fondos de ciudades.</p>
+      <div class="tags">
+        <span class="tag green">Local (sin cloud)</span><span class="tag purple">Pixel art style</span><span class="tag yellow">Batch generation</span>
+        <span class="tag blue">ComfyUI API → Node script</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">⚡</div>
+    <div class="tool-info">
+      <h4>Midjourney / ChatGPT Image <span style="color:var(--muted);font-size:0.8rem;">(de pago, alta calidad)</span></h4>
+      <p>Para concepto art de jefes finales, ilustraciones de escenas de crossover, o los sprites de los 4 líderes de CIPHER OMEGA. Genera la imagen, la pasas por un <strong>pixel-art converter</strong> (pixelator.app o el script de Aseprite) y la escalas a 80×80. Alta calidad con poco esfuerzo.</p>
+      <div class="tags">
+        <span class="tag orange">De pago</span><span class="tag yellow">Alta calidad</span><span class="tag blue">Para bosses y cutscenes</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tool-card">
+    <div class="tool-icon">🖼️</div>
+    <div class="tool-info">
+      <h4>Sprite.AI / Pixellab / Bing Image Creator <span style="color:var(--green);font-size:0.8rem;">(Gratis o freemium)</span></h4>
+      <p><strong>Sprite.AI</strong>: genera sprites de personajes RPG directamente en pixel art. <strong>Pixellab</strong>: convierte cualquier imagen a pixel art con control de paleta. <strong>Bing Image Creator</strong>: gratis, DALL-E 3, perfecto para "genera un tile de bosque estilo GBA" y pixelar el resultado.</p>
+      <div class="tags">
+        <span class="tag green">Gratis</span><span class="tag blue">Rápido</span><span class="tag yellow">Iterativo</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-title" style="font-size:1.1rem;margin-top:32px;"><span class="icon">🎵</span> Audio con IA</div>
+
+  <div class="grid-2">
+    <div class="tool-card" style="display:block;">
+      <h4 style="color:#fff;margin-bottom:6px;">Suno AI / Udio <span class="tag green" style="margin-left:4px;">Gratis tier</span></h4>
+      <p style="font-size:0.82rem;color:var(--muted);">Genera música al estilo que describes. Prompt: "8-bit RPG town theme, cheerful, Pokémon Viridian City inspired, loop 30 seconds". Resultado: MP3/OGG listo para el juego. Gratis con límite diario.</p>
+    </div>
+    <div class="tool-card" style="display:block;">
+      <h4 style="color:#fff;margin-bottom:6px;">VGMusic.com + MIDI → OGG <span class="tag green" style="margin-left:4px;">Gratis</span></h4>
+      <p style="font-size:0.82rem;color:var(--muted);">Archivo MIDI de la BGM original de Pokémon → lo conviertes a OGG con un soundfont GBA. La comunidad tiene todos los MIDIs de todas las generaciones. Técnicamente "gris" pero para uso personal es estándar.</p>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════ WORKFLOW COMPLETO DE ASSETS ═══════════════════════════════ -->
+  <div class="section-title"><span class="icon">⚙️</span> Workflow Real: Cómo Construyes una Región Nueva</div>
+
+  <div class="card green">
+    <h3>Ejemplo: Agregar Johto al juego</h3>
+    <div class="workflow" style="flex-direction:column;align-items:flex-start;">
+      <div style="display:flex;align-items:center;gap:10px;width:100%;">
+        <div class="wf-step" style="background:rgba(230,57,70,0.15);border-color:var(--red);">1. Estructura</div>
+        <div class="wf-arrow">→</div>
+        <div style="font-size:0.85rem;color:var(--text);">Defines las ciudades, rutas y mazmorras de Johto en un YAML (<em>5 minutos con Codex CLI</em>)</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;">
+        <div class="wf-step" style="background:rgba(114,9,183,0.15);border-color:var(--purple);">2. Mapas</div>
+        <div class="wf-arrow">→</div>
+        <div style="font-size:0.85rem;color:var(--text);">Abres LDtk, importas los tilesets de Gen IV/Johto, dibujas los mapas. La IA no ayuda aquí, pero los tilesets ya existen. El editor es rápido.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;">
+        <div class="wf-step" style="background:rgba(76,201,240,0.15);border-color:var(--blue);">3. Sprites</div>
+        <div class="wf-arrow">→</div>
+        <div style="font-size:0.85rem;color:var(--text);">Los de Pokémon ya los tienes de PokeAPI. Para NPCs originales → Stable Diffusion con LoRA pixel art → Aseprite para recortar.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;">
+        <div class="wf-step" style="background:rgba(6,214,160,0.15);border-color:var(--green);">4. Datos</div>
+        <div class="wf-arrow">→</div>
+        <div style="font-size:0.85rem;color:var(--text);">Codex CLI genera los JSON de encuentros, stats de entrenadores, árbol de eventos. Tú lo revisas y ajustas balance.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;">
+        <div class="wf-step" style="background:rgba(255,214,10,0.15);border-color:var(--yellow);">5. Diálogos</div>
+        <div class="wf-arrow">→</div>
+        <div style="font-size:0.85rem;color:var(--text);">Script de Node con Ollama (llama3.2:3b) genera variaciones de diálogo offline. Revisas el JSON, listo.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;">
+        <div class="wf-step" style="background:rgba(247,127,0,0.15);border-color:var(--orange);">6. Música</div>
+        <div class="wf-arrow">→</div>
+        <div style="font-size:0.85rem;color:var(--text);">MIDIs de Johto → soundfont → OGG. O Suno AI para temas originales de zonas nuevas.</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;width:100%;margin-top:10px;">
+        <div class="wf-step" style="background:rgba(6,214,160,0.15);border-color:var(--green);">7. Test</div>
+        <div class="wf-arrow">→</div>
+        <div style="font-size:0.85rem;color:var(--text);">Juegas, ajustas. Johto funcionando en ~100-120 horas. Añades la conexión con Kanto y los flags de crossover.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- STACK FINAL RESUMIDO -->
+  <div class="section-title"><span class="icon">📦</span> Stack Final Consolidado v2</div>
+
+  <div class="grid-2">
+    <div class="card blue">
+      <h3>⚙️ Código & Engine</h3>
+      <table style="font-size:0.83rem;">
+        <tr><td style="color:var(--muted)">Lenguaje</td><td><span class="tag blue">TypeScript 5</span></td></tr>
+        <tr><td style="color:var(--muted)">Bundler</td><td><span class="tag blue">Vite 5</span></td></tr>
+        <tr><td style="color:var(--muted)">Renderer</td><td><span class="tag blue">PixiJS 8</span> (WebGL2)</td></tr>
+        <tr><td style="color:var(--muted)">Estado</td><td><span class="tag purple">Zustand</span></td></tr>
+        <tr><td style="color:var(--muted)">Audio</td><td><span class="tag yellow">Howler.js</span></td></tr>
+        <tr><td style="color:var(--muted)">Desktop</td><td><span class="tag green">Tauri 2</span></td></tr>
+        <tr><td style="color:var(--muted)">Mobile</td><td><span class="tag orange">Capacitor 6</span></td></tr>
+        <tr><td style="color:var(--muted)">Persistencia</td><td><span class="tag green">IndexedDB</span></td></tr>
+        <tr><td style="color:var(--muted)">IA en juego</td><td><span class="tag gray">Ninguna</span> — solo JSONs</td></tr>
+      </table>
+    </div>
+    <div class="card green">
+      <h3>🎨 Assets & IA</h3>
+      <table style="font-size:0.83rem;">
+        <tr><td style="color:var(--muted)">Mapas</td><td><span class="tag green">LDtk</span> o <span class="tag blue">Tiled</span></td></tr>
+        <tr><td style="color:var(--muted)">Tilesets</td><td>Gen IV community packs</td></tr>
+        <tr><td style="color:var(--muted)">Sprites Pokémon</td><td>PokeAPI GitHub repo</td></tr>
+        <tr><td style="color:var(--muted)">Sprites NPC</td><td><span class="tag purple">Stable Diffusion</span> + LoRA</td></tr>
+        <tr><td style="color:var(--muted)">Pixel art custom</td><td><span class="tag yellow">Aseprite</span></td></tr>
+        <tr><td style="color:var(--muted)">Música</td><td>MIDIs → OGG + <span class="tag green">Suno AI</span></td></tr>
+        <tr><td style="color:var(--muted)">Diálogos (offline)</td><td><span class="tag green">Ollama llama3.2:3b</span></td></tr>
+        <tr><td style="color:var(--muted)">Lore / Pokédex</td><td><span class="tag green">Ollama phi3.5</span></td></tr>
+        <tr><td style="color:var(--muted)">Código repetitivo</td><td><span class="tag blue">Codex CLI</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ROADMAP ACTUALIZADO CON HORAS -->
+  <div class="section-title"><span class="icon">🚀</span> Roadmap con Horas por Fase</div>
+
+  <div class="timeline">
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-num">0</div>
+        <h3>Setup & Engine Base</h3>
+        <span class="duration">~2-3 semanas</span>
+        <span class="hours">60 – 80 h</span>
+      </div>
+      <div class="card">
+        <ul class="check cross" style="font-size:0.88rem;">
+          <li>Repo Vite + TypeScript, PixiJS funcionando</li>
+          <li>Personaje moviéndose con colisiones en mapa de Tiled/LDtk</li>
+          <li>Gestión de escenas (mundo → combate → menú)</li>
+          <li>Input: teclado + touch + gamepad</li>
+          <li>Build de Tauri corriendo en desktop</li>
+          <li>Script de generación de diálogos con Ollama corriendo</li>
+        </ul>
+        <div style="margin-top:12px;"><span class="tag green">Milestone</span> Personaje caminando en Pueblo Paleta. Ollama generando texto de prueba en JSON.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-num">1</div>
+        <h3>Motor de Combate</h3>
+        <span class="duration">~4-5 semanas</span>
+        <span class="hours">100 – 140 h</span>
+      </div>
+      <div class="card">
+        <ul class="check cross" style="font-size:0.88rem;">
+          <li>Pokédex completo Gen I-IX en JSON (Codex CLI lo genera)</li>
+          <li>Fórmula de daño Gen IV + todos los modificadores</li>
+          <li>Sistema de turnos, velocidad, prioridad</li>
+          <li>IA de entrenador NPC por árbol de decisión (sin Ollama)</li>
+          <li>EVs, IVs, naturalezas, evoluciones</li>
+          <li>Shinys con odds correctas por método</li>
+        </ul>
+        <div style="margin-top:12px;"><span class="tag green">Milestone</span> Combate completo verificado contra fórmulas de Bulbapedia.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-num">2</div>
+        <h3>Kanto Completo — MVP</h3>
+        <span class="duration">~7-9 semanas</span>
+        <span class="hours">160 – 220 h</span>
+      </div>
+      <div class="card">
+        <ul class="check cross" style="font-size:0.88rem;">
+          <li>Todos los mapas en LDtk, tilesets Gen IV community</li>
+          <li>151 Pokémon, tablas de encuentro correctas</li>
+          <li>8 Gimnasios + Alto Mando + Liga Pokémon</li>
+          <li>Arco Team Rocket completo (scripted, no Ollama)</li>
+          <li>Diálogos NPC generados con Ollama offline → JSON</li>
+          <li>Sprites de PokeAPI integrados</li>
+          <li>15+ misiones secundarias</li>
+        </ul>
+        <div style="margin-top:12px;"><span class="tag green">Milestone</span> Kanto 100% completable. <strong>¡Aquí ya tienes un juego!</strong></div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-num">3</div>
+        <h3>Motor de Misiones + Crossovers Framework</h3>
+        <span class="duration">~3-4 semanas</span>
+        <span class="hours">60 – 80 h</span>
+      </div>
+      <div class="card">
+        <ul class="check cross" style="font-size:0.88rem;">
+          <li>Motor JSON declarativo para misiones (triggers, objectives, rewards)</li>
+          <li>Sistema de flags globales para coherencia interregional</li>
+          <li>Primeras misiones crossover Kanto↔Johto (Rocket ramificado)</li>
+          <li>Ollama genera lore de equipos criminales en batch</li>
+        </ul>
+        <div style="margin-top:12px;"><span class="tag green">Milestone</span> Framework de crossover funcional. 3 misiones inter-región activas.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-num">4</div>
+        <h3>Johto + Hoenn + Sinnoh</h3>
+        <span class="duration">~12-16 semanas</span>
+        <span class="hours">320 – 420 h</span>
+      </div>
+      <div class="card">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px">Las 3 generaciones más queridas después de Kanto. ~110 horas por región con el flujo ya establecido.</p>
+        <ul class="check cross" style="font-size:0.88rem;">
+          <li>Johto: Ho-Oh/Lugia, arco Rocket final, safari, conexión con Kanto</li>
+          <li>Hoenn: Magma vs Aqua, Weather trio, contests, Pokédex acuático</li>
+          <li>Sinnoh: Galactic, espacio-tiempo, Underground, Platino features</li>
+          <li>Crossovers activos entre las 4 regiones</li>
+        </ul>
+        <div style="margin-top:12px;"><span class="tag green">Milestone</span> 4 regiones jugables. Crossover Rocket-Galactic completable.</div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-num">5</div>
+        <h3>Unova → Paldea (las 5 restantes)</h3>
+        <span class="duration">~20-24 semanas</span>
+        <span class="hours">380 – 500 h</span>
+      </div>
+      <div class="card">
+        <p style="font-size:0.88rem;color:var(--muted);margin-bottom:10px">~80-100 horas por región. El flujo ya es automático.</p>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;">
+          <span class="tag red">Unova ~95h</span>
+          <span class="tag orange">Kalos ~85h</span>
+          <span class="tag blue">Alola ~90h</span>
+          <span class="tag purple">Galar ~90h</span>
+          <span class="tag green">Paldea ~95h</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="phase">
+      <div class="phase-header">
+        <div class="phase-num">6</div>
+        <h3>Arco Final CIPHER OMEGA + Post-Game</h3>
+        <span class="duration">~6-7 semanas</span>
+        <span class="hours">100 – 140 h</span>
+      </div>
+      <div class="card">
+        <ul class="check cross" style="font-size:0.88rem;">
+          <li>4 batallas de jefes (Giovanni/Cyrus/Lysandre/Ghetsis) en serie</li>
+          <li>Diálogos de jefes generados con mistral:7b (máxima calidad Ollama)</li>
+          <li>Battle Frontier interdimensional (post-game)</li>
+          <li>Torneo de Campeones de todas las regiones</li>
+          <li>Modo Difícil Nuzlocke opcional</li>
+        </ul>
+        <div style="margin-top:12px;"><span class="tag red">Milestone Final</span> Juego completo. <span class="shiny">✦ Obra Maestra Personal</span></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- CONSEJO FINAL -->
+  <div class="section-title"><span class="icon">💡</span> Consejo del Desarrollador</div>
+
+  <div class="card highlight">
+    <h3>🎯 El plan real para no abandonar a mitad</h3>
+    <p style="font-size:0.9rem;">El mayor riesgo de proyectos así no es técnico: es el burnout de ver cuánto falta. La estrategia: <strong>lanza versiones</strong>. Kanto completo ya es un juego satisfactorio. Johto ya lo dobla. Cada región es una expansión. No te fijes en las 1,400 horas — fíjate en las 250 de Kanto. Cuando lo termines vas a querer el siguiente.</p>
+    <div style="margin-top:16px;border-top:1px solid var(--border);padding-top:16px;">
+      <p style="font-size:0.88rem;"><strong>Tu ventaja enorme</strong>: eres ingeniero con dominio de prompts. Codex CLI puede generar el 70% del código repetitivo (tablas de datos, sistemas CRUD de inventario, loaders de JSON). Ollama cubre el 80% del contenido textual offline. Lo que requiere tu criterio real es: <em>diseño de niveles, balance de combate, y narrativa de crossovers</em>. Eso es lo que lo hace <strong>tuyo</strong>.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <p><strong>Pokémon MEGA — Plan Maestro v2.0</strong></p>
+  <p style="margin-top:8px;">Proyecto personal • Pokémon © Nintendo / Game Freak / The Pokémon Company</p>
+</footer>
+
+</body>
+</html>

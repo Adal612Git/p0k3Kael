@@ -1,0 +1,400 @@
+{
+  "mom_greeting": [
+    "Kael, hoy no sales solo a pelear.",
+    "Tu trabajo es unir rutas, personas y decisiones.",
+    "Si algo no cuadra, vuelve y reorganiza el plan en frio."
+  ],
+  "neighbor_hint": [
+    "La gente cree que avanzar es correr sin parar.",
+    "Avanzar de verdad es entender que pide cada zona.",
+    "Habla con todos antes de irte al norte."
+  ],
+  "mom_home": [
+    "Revisa el mapa mental de la region antes de salir.",
+    "Cada NPC te deja una pieza del problema mayor.",
+    "Si conectas esas piezas, el juego se vuelve claro."
+  ],
+  "prof_intro": [
+    "Soy el Profesor Ilex. Registro el equilibrio de la region Loto.",
+    "Los combates mueven energia, pero la estrategia la estabiliza.",
+    "Necesito que documentes terreno, entrenadores y puntos de bloqueo."
+  ],
+  "merchant_tips": [
+    "No vendo por ahora, pero escucha esto:",
+    "Si llevas recursos sin plan, duran poco.",
+    "Compra para el objetivo actual, no para el miedo."
+  ],
+  "guard_route_hint": [
+    "Ruta Norte esta abierta con supervision.",
+    "No buscamos fuerza bruta: buscamos control operativo.",
+    "Si te trabas, abre Q y revisa mision activa."
+  ],
+  "guard_route_hint_after_rival": [
+    "Tu lectura contra Nero fue limpia.",
+    "Bien. Ahora demuestra constancia fuera del pueblo.",
+    "El norte castiga improvisacion."
+  ],
+  "rival_challenge": [
+    "Kael, todos te llaman promesa del proyecto Loto.",
+    "Yo no compro titulos. Compro resultados.",
+    "Demuestralo ahora, sin excusas."
+  ],
+  "kid_tutorial": [
+    "Atajos rapidos: TAB abre equipo completo.",
+    "Con 1-6 cambias lider sin abrir menus.",
+    "Enter abre Start para Guardar y Opciones."
+  ],
+  "nurse_hint": [
+    "No esperes al desastre para recuperarte.",
+    "La clinica esta conectada al flujo de ruta.",
+    "Curar a tiempo es parte de la estrategia."
+  ],
+  "tourist_flavor": [
+    "Vine por el lago y me quede por los rumores.",
+    "Dicen que las ruinas responden a entrenadores consistentes.",
+    "Si es verdad, te espera algo grande."
+  ],
+  "route_scout_battle": [
+    "Alto. Esta ruta filtra impulso de disciplina.",
+    "Si quieres cruzar, prueba que sostienes presion.",
+    "Sin caos. Sin excusas. Batalla."
+  ],
+  "route_bugboy_battle": [
+    "No subestimes lo pequeno y rapido.",
+    "Quien gana no es quien grita mas.",
+    "Es quien mantiene orden turno tras turno."
+  ],
+  "route_ranger_tip": [
+    "Ruta Norte es tu primera prueba de lectura de mapa.",
+    "Si una salida esta cerrada, falta un evento, no fuerza.",
+    "Habla, observa, confirma y luego avanza."
+  ],
+  "route_fisher_story": [
+    "Antes, esta ruta era un cuello de botella constante.",
+    "Ahora depende de entrenadores que sepan coordinar recursos.",
+    "Tal vez por eso todos vigilan tu avance."
+  ],
+  "route_hiker_flavor": [
+    "El terreno cambia cada temporada.",
+    "El plan que funciono ayer puede fallar hoy.",
+    "Aprende a ajustar sin perder foco."
+  ],
+  "mom_house_inside": [
+    "La casa siempre sera tu punto de reinicio mental.",
+    "Salir cansado te hace leer mal los mapas.",
+    "Descansar tambien es parte del metodo."
+  ],
+  "brother_flavor": [
+    "Estoy armando un cuaderno con tus rutas.",
+    "Cuando vuelvas, me cuentas que decision fue la mas dificil.",
+    "Quiero aprender tu logica, no solo tus victorias."
+  ],
+  "lab_assistant": [
+    "El laboratorio usa tus eventos para validar hipotesis.",
+    "Por eso cada charla y cada mapa importan.",
+    "Tu progreso no es decorativo: es dato operativo."
+  ],
+  "lab_student": [
+    "Si ignoras contexto, incluso un equipo fuerte colapsa.",
+    "Lee patrones de NPCs y objetivos antes de moverte.",
+    "Ese habito te ahorra horas."
+  ],
+  "clinic_nurse": [
+    "Equipo restaurado.",
+    "Recuerda: curar antes de quedar al limite reduce errores.",
+    "Mantente estable y la ruta se vuelve legible."
+  ],
+  "clinic_patient": [
+    "Perdi por insistir en avanzar sin pausa.",
+    "Desde entonces guardo antes de cada tramo nuevo.",
+    "Te puede sonar obvio, pero te salva runes completas."
+  ],
+  "route_camper_tip": [
+    "Si todo se siente igual, cambia de zona y objetivo.",
+    "El juego premia adaptacion, no rutina vacia.",
+    "Toma decisiones con intencion."
+  ],
+  "route_scout_battle_after": [
+    "Bien. No te quebraste cuando subi la presion.",
+    "Cruza al siguiente sector y manten esa disciplina.",
+    "Ahi empieza la parte seria."
+  ],
+  "route_bugboy_battle_after": [
+    "Acepto la derrota.",
+    "Lo tuyo no fue azar: fue control.",
+    "Nos veremos cuando yo tambien lo domine."
+  ],
+  "rival_challenge_after": [
+    "No me ganaste por nivel, me ganaste por timing.",
+    "Eso se puede entrenar.",
+    "La proxima te voy a cerrar cada ventana."
+  ],
+  "lakeside_ace_battle": [
+    "Llegaste al lago, bien.",
+    "Pero aqui no basta con llegar, hay que sostener.",
+    "Si quieres paso al canon, pasas por mi."
+  ],
+  "lakeside_ace_battle_after": [
+    "No cedes tempo cuando el combate gira en contra.",
+    "Eso separa amateurs de operadores reales.",
+    "Toma el paso. Te lo ganaste."
+  ],
+  "lakeside_botanist": [
+    "Cada parche de pasto tiene especies distintas.",
+    "No captures por impulso: revisa nivel y rol."
+  ],
+  "lakeside_angler": [
+    "Cuando el agua esta quieta, los combates duran mas.",
+    "Trae un Pokemon de recambio por si falla el plan A."
+  ],
+  "lakeside_signer": [
+    "Puse carteles para que nadie se pierda.",
+    "El camino sur te regresa a Ruta Norte."
+  ],
+  "route_gate_lock": [
+    "Solo pasan quienes vencen al Scout Reo.",
+    "Prueba tu nivel y regreso a abrir la barrera."
+  ],
+  "route_gate_lock_open": [
+    "Buen trabajo contra Reo.",
+    "La barrera ya no sera problema para ti."
+  ],
+  "lakeside_ridge_guard": [
+    "El sendero del canon es duro.",
+    "Primero gana contra Mila y luego sube."
+  ],
+  "lakeside_ridge_guard_open": [
+    "Con Mila fuera del camino, ya puedes avanzar.",
+    "No bajes la guardia en el canon."
+  ],
+  "canyon_warden_battle": [
+    "Este canon separa a los impulsivos de los estrategas.",
+    "Si quieres seguir, midete conmigo.",
+    "No me guardare nada."
+  ],
+  "canyon_warden_battle_after": [
+    "Controlaste bien el ritmo de la pelea.",
+    "Ya puedes explorar esta zona sin reservas."
+  ],
+  "canyon_guide_tip": [
+    "En este terreno no gana quien pega mas fuerte.",
+    "Gana quien rota mejor y calcula riesgos."
+  ],
+  "canyon_researcher": [
+    "Las muestras del canon muestran Pokemon mas agresivos.",
+    "Entrena aqui solo si tu equipo ya esta estable."
+  ],
+  "canyon_gate_lock": [
+    "Sin permiso oficial nadie pasa a las ruinas.",
+    "Demuestra control tactico y hablaremos."
+  ],
+  "canyon_gate_open": [
+    "Pase validado. El sendero a ruinas esta habilitado.",
+    "Reportate con la archivista cuando llegues."
+  ],
+  "ruins_sage_battle": [
+    "Estas ruinas premian la mente fria.",
+    "Si vienes solo a golpear, no pasaras.",
+    "Veamos tu control."
+  ],
+  "ruins_sage_battle_after": [
+    "Te adaptaste bien a mi ritmo.",
+    "Sigue al centro: el Sentinel te espera."
+  ],
+  "ruins_sentinel_battle": [
+    "Nadie cruza el umbral interno sin vencerme.",
+    "Demuestra que sabes sostener una ventaja.",
+    "Batalla!"
+  ],
+  "ruins_sentinel_battle_after": [
+    "Acepto tu fuerza.",
+    "Habla con Lyra y completa el registro de expedicion."
+  ],
+  "ruins_archivist": [
+    "Proyecto Loto, fase de ruinas: activa.",
+    "Necesito dos validaciones de campo: Orik y Voss.",
+    "Sin ese cierre no puedo liberar Santuario."
+  ],
+  "ruins_archivist_after": [
+    "Registro aprobado.",
+    "El sello interno responde a tu firma tactica.",
+    "Ya puedes entrar al Santuario."
+  ],
+  "ruins_relic_hunter": [
+    "No vendas tus objetos de curacion por ansiedad.",
+    "Las ruinas castigan combates largos."
+  ],
+  "ruins_scout_tip": [
+    "En esta zona, entrar con todo da KO rapido.",
+    "A veces ganar es guardar recursos."
+  ],
+  "shrine_keeper": [
+    "Este santuario no mide fuerza, mide consistencia.",
+    "Recupera equipo, ordena recursos y entra solo cuando estes listo.",
+    "Aqui inicia la etapa final de criterio."
+  ],
+  "shrine_keeper_after_oracle": [
+    "Nyx acepto tu control total del ritmo.",
+    "El altar superior ya no te rechazara.",
+    "Sube a la Cumbre Final y cierra la operacion."
+  ],
+  "shrine_acolyte": [
+    "Muchos llegan con poder; pocos llegan con calma.",
+    "Tu avance se siente estable.",
+    "No rompas ese enfoque ahora."
+  ],
+  "shrine_oracle_battle": [
+    "Kael. Hasta aqui todo fue preparacion.",
+    "Ahora el Santuario evaluara si controlas el combate completo.",
+    "Sin ruido. Sin orgullo. Solo precision."
+  ],
+  "shrine_oracle_battle_after": [
+    "Respuesta valida.",
+    "El Santuario reconoce tu firma estrategica.",
+    "La cumbre te espera."
+  ],
+  "summit_herald": [
+    "Este es el ultimo punto de lectura.",
+    "Si dudas, reorganiza equipo y recursos antes de avanzar.",
+    "Cerrar bien vale mas que cerrar rapido."
+  ],
+  "archon_kaelus_battle": [
+    "Kael, completaste cada fase sin perder coherencia.",
+    "La Cumbre Final no decide campeones: decide guardianes.",
+    "Demuestra que puedes sostener todo el sistema."
+  ],
+  "archon_kaelus_battle_after": [
+    "Decision final confirmada.",
+    "No fue una victoria aislada, fue un proceso completo.",
+    "La operacion queda en tus manos."
+  ],
+  "briefing_officer": [
+    "Briefing rapido:",
+    "1) Habla con NPCs clave. 2) Revisa mision con Q. 3) Guarda desde Start.",
+    "Si haces eso en cada zona, nunca te pierdes."
+  ],
+  "save_clerk": [
+    "Muchos olvidan guardar y culpan al destino.",
+    "Enter -> Guardar Partida. Hazlo antes de cada decision fuerte.",
+    "Tambien puedes ajustar texto y volumen en Opciones."
+  ],
+  "route_instructor": [
+    "Mini tutorial de campo:",
+    "Shift para correr en tramos seguros, Z para interactuar y confirmar.",
+    "Si no sabes que sigue, Q te devuelve al objetivo vigente."
+  ],
+  "quest_runner": [
+    "Yo documento progreso para el laboratorio.",
+    "Cuando completas hitos, la cadena de mapas se desbloquea.",
+    "No hay atajos: hay secuencia."
+  ],
+  "north_trail_warden": [
+    "Ese atajo no es decoracion; conecta con una zona opcional de entrenamiento.",
+    "Moss Grove castiga a quien entra sin lectura de terreno.",
+    "Si ya venciste a Reo, puedes pasar y practicar en serio."
+  ],
+  "lakeside_harbor_broker": [
+    "Desde aqui gestionamos el puerto de marea.",
+    "Si vas corto de recursos, Tide Port te da rutas de suministro y entrenamiento.",
+    "No es obligatorio, pero acelera bastante tu progreso."
+  ],
+  "grove_ranger": [
+    "Bienvenido a Moss Grove. Este sector es opcional pero muy util para entrenar.",
+    "Habla con todos y registra patrones; aqui aparecen especies de ritmo distinto.",
+    "Si completas la patrulla, el laboratorio lo toma como validacion de campo."
+  ],
+  "grove_scout_battle": [
+    "Nadie firma patrulla sin pasar por una prueba tactica.",
+    "Moss Grove no perdona decisiones lentas.",
+    "En guardia, Kael."
+  ],
+  "grove_scout_battle_after": [
+    "Ritmo limpio y lectura rapida. Patrulla aprobada.",
+    "Reporta a Sio para cerrar el registro."
+  ],
+  "grove_twin_battle": [
+    "Soy Leda. Si cruzas el bosque profundo, muestrame tu control.",
+    "Aqui ganan quienes adaptan turnos, no quienes fuerzan dano bruto."
+  ],
+  "grove_twin_battle_after": [
+    "Bien jugado. Tu plan aguanto incluso cuando cambiamos el tempo.",
+    "Sigue asi y llegaras muy armado a ruinas."
+  ],
+  "grove_elder": [
+    "Este bosque existia antes del Proyecto Loto.",
+    "No se trata solo de ganar peleas: se trata de sostener equilibrio.",
+    "Si tu equipo crece con criterio, la region responde."
+  ],
+  "grove_scholar": [
+    "Comparo muestras de Moss Grove con restos de ruinas.",
+    "Hay patrones repetidos en tipos Planta, Bicho y Veneno.",
+    "Si vienes desde ruinas, traeme observaciones y cerramos hipotesis."
+  ],
+  "grove_forager": [
+    "Yo recolecto objetos perdidos en senderos secundarios.",
+    "Cuando una ruta parece simple, justo ahi suelen estar los mejores recursos."
+  ],
+  "port_dockmaster": [
+    "Tide Port mueve medicina, combustible y suministros de campo.",
+    "Si completas el manifiesto, habilito un ferry directo a la clinica.",
+    "Habla con mi mecanica para cerrar el circuito."
+  ],
+  "port_mechanic": [
+    "Ajuste de motores listo, pero necesito confirmacion de ruta segura.",
+    "Cuando cierres el manifiesto, el ferry quedara activo para todos."
+  ],
+  "port_courier_battle": [
+    "Soy Galo, mensajero del puerto. Entrego rapido incluso bajo presion.",
+    "Si quieres coordinar la cadena de suministros, pruebate en combate."
+  ],
+  "port_courier_battle_after": [
+    "Aceptado. Tu lectura de turnos fue mejor que la mia.",
+    "Te apoyo con la cadena de mensajeria desde hoy."
+  ],
+  "port_medic": [
+    "Mientras mas lejos explores, mas valor tiene una ruta de regreso segura.",
+    "El ferry medico reduce errores y evita reinicios innecesarios."
+  ],
+  "port_angler": [
+    "En la zona de marea salen especies raras al atardecer.",
+    "Si quieres ampliar dex, este puerto vale mucho la pena."
+  ],
+  "tower_operator": [
+    "Signal Tower coordina rutas de emergencia del canon.",
+    "Necesito una validacion tactica antes de abrir el relay regional.",
+    "Demuestra estabilidad y cierro la calibracion contigo."
+  ],
+  "tower_cadet_battle": [
+    "Cadete Flux, en posicion.",
+    "No activamos red si no puedes mantener control bajo interferencia.",
+    "Evaluacion iniciada."
+  ],
+  "tower_cadet_battle_after": [
+    "Lectura limpia. La torre mantiene senal estable con tu protocolo.",
+    "Reporta con Noe para cerrar la calibracion."
+  ],
+  "tower_analyst": [
+    "La torre refleja cada evento de campo en tiempo real.",
+    "Si una mision se atora, casi siempre falta un evento clave y no nivel."
+  ],
+  "dojo_apprentice_battle": [
+    "Ashen Dojo prueba disciplina, no impulsividad.",
+    "Si quieres pasar al ring central, primero cruza conmigo."
+  ],
+  "dojo_apprentice_battle_after": [
+    "Buen control de tempo. Ya puedes retar a la maestra.",
+    "No bajes ritmo justo ahora."
+  ],
+  "dojo_master_battle": [
+    "Soy Ryn. Aqui cerramos huecos tacticos antes del tramo final.",
+    "Quiero ver si tu criterio aguanta combates largos."
+  ],
+  "dojo_master_battle_after": [
+    "Prueba superada. Tu equipo ya opera como unidad real.",
+    "Habla con la medica para completar protocolo."
+  ],
+  "dojo_medic": [
+    "Dojo completo. Registra esta fase y guarda partida antes del siguiente nodo.",
+    "Cuando una run va bien, el guardado oportuno evita perder progreso real."
+  ]
+}

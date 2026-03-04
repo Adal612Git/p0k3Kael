@@ -1,0 +1,43 @@
+{
+  "name": "pokemon-mega-kael",
+  "version": "0.1.0",
+  "description": "Pokémon MEGA — La Leyenda de Kael Voss",
+  "type": "module",
+  "scripts": {
+    "setup": "npm install && npm run gen-maps && npm run test:content",
+    "start": "vite",
+    "play": "vite",
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "gen-dialogues": "node scripts/generate-dialogues.mjs",
+    "gen-maps": "node scripts/generate-maps.mjs",
+    "gen-gen3-data": "node scripts/generate-gen3-data.mjs",
+    "test:content": "node scripts/validate-content.mjs",
+    "test:evolution": "node scripts/validate-evolution-rules.mjs",
+    "test:battle": "node scripts/validate-battle-coverage.mjs",
+    "test:encounters": "node scripts/validate-encounter-logic.mjs",
+    "test:quests": "node scripts/validate-quests.mjs",
+    "test:save": "node scripts/validate-save-coverage.mjs",
+    "test:progression": "node scripts/validate-quest-progression.mjs"
+  },
+  "dependencies": {
+    "pixi.js": "^8.6.1",
+    "howler": "^2.2.4",
+    "zustand": "^5.0.3"
+  },
+  "devDependencies": {
+    "@types/howler": "^2.2.12",
+    "typescript": "^5.7.3",
+    "vite": "^6.2.0"
+  },
+  "keywords": [
+    "pokemon",
+    "fangame",
+    "pixi",
+    "typescript"
+  ],
+  "author": "Lotos Technologies",
+  "license": "UNLICENSED",
+  "private": true
+}
